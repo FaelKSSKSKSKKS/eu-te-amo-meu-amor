@@ -18,7 +18,7 @@
   --line: #665073;
   --interstellar-sky: url("/art/noite.jpg");
   --interstellar-cover: url("/art/abertura-wide.jpg");
-  --interstellar-final: url("/art/abertura-interstellar.png");
+  --interstellar-final: url("/art/interstellar.png");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
