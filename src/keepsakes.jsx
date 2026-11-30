@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { story } from './story.js'
-import { Button, Photo, Pixel } from './ui.jsx'
+import { Button, DecisionModal, Photo, Pixel } from './ui.jsx'
 
 export function DateBook({ onContinue }) {
   const [opened, setOpened] = useState(false)
@@ -55,7 +55,11 @@ export function DateBook({ onContinue }) {
               <span className="page-corner">✦</span>
               <figure className="enchiridion-photo"><Photo photo={entry} /></figure>
               <p className="photo-caption">{entry.alt}</p>
-              <div className="page-doodle" aria-hidden="true"><span>✧</span><span className="doodle-heart">♡</span><span>✧</span><span className="doodle-paw">🐾</span></div>
+              <div className="page-doodle" data-themed={Boolean(entry.decorations?.length)} aria-hidden="true">
+                {entry.decorations?.length
+                  ? entry.decorations.map((theme) => <Pixel key={theme} name={'book-' + theme} />)
+                  : <><span>✧</span><span className="doodle-heart">♡</span><span>✧</span><span className="doodle-paw">🐾</span></>}
+              </div>
               <span className="page-number">{page * 2 + 2}</span>
             </article>
           </div>
@@ -79,10 +83,24 @@ export function DateBook({ onContinue }) {
 
 function QuizQuestion({ entry, index, total, onContinue }) {
   const [misses, setMisses] = useState([])
+  const [feedback, setFeedback] = useState(null)
   const [correct, setCorrect] = useState(false)
   const heading = useRef(null)
   const next = useRef(null)
   const lastQuestion = index === total - 1
+
+  function answer(option) {
+    if (correct) return
+    if (option === entry.correctAnswer) {
+      setCorrect(true)
+      return
+    }
+    setMisses((previous) => previous.includes(option) ? previous : [...previous, option])
+    setFeedback({
+      message: entry.wrongFeedbackByOption?.[option] ?? entry.wrongFeedback ?? 'Eita, amor. Essa resposta se perdeu no multiverso! ♡',
+      reaction: entry.reactionsByOption?.[option] ?? entry.reaction ?? 'peek',
+    })
+  }
 
   useEffect(() => {
     if (index > 0) heading.current.focus({ preventScroll: true })
@@ -97,27 +115,26 @@ function QuizQuestion({ entry, index, total, onContinue }) {
       <p className="game-level">Pergunta {index + 1} de {total}</p>
       <h2 ref={heading} tabIndex={-1} id="quiz-question">{entry.question}</h2>
       <div className="quiz-options" role="group" aria-labelledby="quiz-question">
-        {entry.options.map((option, choice) => (
+        {entry.options.map((option) => (
           <Button key={option} variant="secondary quiz-option"
             data-result={correct && option === entry.correctAnswer ? 'correct' : misses.includes(option) ? 'miss' : undefined}
-            aria-disabled={correct || misses.includes(option)}
-            onClick={() => {
-              if (correct || misses.includes(option)) return
-              if (option === entry.correctAnswer) setCorrect(true)
-              else setMisses((previous) => [...previous, option])
-            }}>
+            aria-disabled={correct} onClick={() => answer(option)}>
             {option}
             {misses.includes(option) && <span className="sr-only">, resposta incorreta</span>}
           </Button>
         ))}
       </div>
       <p className="game-status" role="status">
-        {correct ? (lastQuestion ? 'Acertou as dez! Guardei uma última surpresa pra você. ♡' : 'Acertou! ♡') :
-          misses.length > 0 ? (misses.length % 2 ? 'Quase, meu amor. Tenta mais uma vez. ♡' : 'Você está chegando perto! ♡') : ''}
+        {correct && (lastQuestion ? 'Acertou as dez! Guardei uma última surpresa pra você. ♡' : 'Acertou! ♡')}
       </p>
       {correct && <Button ref={next} onClick={onContinue}>
         {lastQuestion ? 'Ver a última surpresa' : 'Próxima pergunta'} <span aria-hidden="true">→</span>
       </Button>}
+      {feedback && (
+        <DecisionModal title={feedback.message} avatarSrc={`/art/quiz-avatar-${feedback.reaction}.png`} onDismiss={() => setFeedback(null)}>
+          {(dismiss) => <Button variant="final-button cream-button retry-answer" onClick={dismiss}>Tentar Novamente</Button>}
+        </DecisionModal>
+      )}
     </div>
   )
 }

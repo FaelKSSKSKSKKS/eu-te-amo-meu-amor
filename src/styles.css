@@ -766,6 +766,7 @@ h1 em { color: var(--pink); font-style: normal; }
     #251a3c;
   box-shadow: inset 0 0 0 3px #7d527b, 4px 5px #0b0615;
 }
+.proposal-modal[open] { animation: appear .25s ease-out both; }
 .proposal-modal .close { top: 4px; right: 4px; }
 .proposal-modal h2 {
   font: 500 clamp(19px, 4.7vw, 29px)/1.25 "DM Sans", sans-serif;
@@ -811,6 +812,7 @@ h1 em { color: var(--pink); font-style: normal; }
   pointer-events: none;
 }
 .decision-stage .fixed-answer { grid-column: 2; grid-row: 3; }
+.decision-stage .retry-answer { grid-column: 1 / -1; grid-row: 3; justify-self: center; padding-inline: 16px; }
 .decision-stage[data-step="2"] .dodge-answer { rotate: -4deg; }
 .decision-stage[data-step="3"] .dodge-answer { rotate: 2deg; }
 .flight-trail {
@@ -1066,6 +1068,7 @@ footer .pixel { width: 13px; }
   width: min(100%, 980px);
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 16px;
 }
@@ -1130,7 +1133,7 @@ footer .pixel { width: 13px; }
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: min(94vw, 920px);
+  width: min(100%, 920px);
   min-height: 440px;
   padding: 13px;
   border: 5px solid #65412f;
@@ -1201,7 +1204,7 @@ footer .pixel { width: 13px; }
 .enchiridion-photo .photo-placeholder .pixel { width: 30px; }
 .photo-caption { color: #77543c; font: italic 11px/1.4 "DM Sans", sans-serif; text-align: center; }
 .page-doodle { margin-top: 12px; color: #a87958; font-size: 19px; text-align: center; letter-spacing: .4em; }
-.enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(94vw, 920px); }
+.enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(100%, 920px); }
 .enchiridion-controls .button { min-height: 43px; padding-inline: clamp(9px, 2vw, 17px); }
 .enchiridion-controls p { color: #eadcc9; font-size: 12px; white-space: nowrap; }
 .enchiridion-controls .button:disabled { opacity: .45; cursor: not-allowed; }
@@ -1239,6 +1242,8 @@ footer .pixel { width: 13px; }
 .enchiridion-photo::before { top: 4px; left: 4px; }
 .enchiridion-photo::after { right: 4px; bottom: 4px; }
 .page-doodle { display: flex; align-items: center; justify-content: center; gap: 15px; color: #a98260; font-size: 16px; letter-spacing: 0; opacity: .82; }
+.page-doodle[data-themed=true] { flex-wrap: wrap; gap: 6px; opacity: .68; }
+.page-doodle[data-themed=true] .pixel { width: clamp(62px, 15vw, 108px); height: clamp(30px, 6vw, 43px); }
 .page-doodle .doodle-heart { font-size: 17px; }
 .page-doodle .doodle-paw { font-size: 13px; opacity: .75; }
 .photo-caption { padding-inline: 8px; color: #80644b; }

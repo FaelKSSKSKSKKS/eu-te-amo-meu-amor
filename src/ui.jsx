@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 
 export function Pixel({ name, className = '' }) {
   return <img className={'pixel ' + className} src={'/pixels/' + name + '.png'} alt="" aria-hidden="true" draggable="false" />
@@ -6,6 +6,49 @@ export function Pixel({ name, className = '' }) {
 
 export function Button({ children, variant = 'primary', ...props }) {
   return <button type="button" className={'button ' + variant} {...props}>{children}</button>
+}
+
+export function Modal({ title, onDismiss, children, className = '' }) {
+  const ref = useRef(null)
+  const opener = useRef(null)
+  const titleId = useId()
+
+  useEffect(() => {
+    const dialog = ref.current
+    opener.current = document.activeElement
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+
+  function dismiss() {
+    ref.current.close()
+    opener.current?.focus({ preventScroll: true })
+    onDismiss()
+  }
+
+  return (
+    <dialog ref={ref} className={'modal ' + className} aria-labelledby={titleId}
+      onCancel={(event) => { event.preventDefault(); dismiss() }}>
+      <Button variant="close" onClick={dismiss} aria-label="Fechar janela" autoFocus>×</Button>
+      <h2 id={titleId}>{title}</h2>
+      {typeof children === 'function' ? children(dismiss) : children}
+    </dialog>
+  )
+}
+
+export function DecisionModal({ title, onDismiss, step = 0, avatarSrc = '/art/espiando.png', children }) {
+  return (
+    <Modal className="proposal-modal" title={title} onDismiss={onDismiss}>
+      {(dismiss) => (
+        <div className="decision-stage" data-step={step}>
+          <img className="pixel peek-sprite" src={avatarSrc} alt="" aria-hidden="true" />
+          <div className="decision-tray" aria-hidden="true" />
+          {step > 0 && <span className="flight-trail" aria-hidden="true" />}
+          {children(dismiss)}
+        </div>
+      )}
+    </Modal>
+  )
 }
 
 export function Particles({ hearts = false }) {

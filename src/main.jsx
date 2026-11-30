@@ -10,7 +10,8 @@ import { story } from './story.js'
 import { MemoryGame } from './memory.jsx'
 import { BananaGame } from './banana.jsx'
 import { CoupleQuiz, DateBook } from './keepsakes.jsx'
-import { Button, Particles, Photo, Pixel } from './ui.jsx'
+import { MusicPlayer } from './music.jsx'
+import { Button, DecisionModal, Modal, Particles, Photo, Pixel } from './ui.jsx'
 import './styles.css'
 
 const chapters = ['Estrelas', 'Desafio', 'Presente', 'Jake', 'Livro', 'Quiz', 'Pedido', 'Resposta']
@@ -26,33 +27,6 @@ function Heading({ children, className = '' }) {
     ref.current.focus({ preventScroll: true })
   }, [])
   return <h1 ref={ref} tabIndex={-1} className={className}>{children}</h1>
-}
-
-function Modal({ title, onDismiss, children, className = '' }) {
-  const ref = useRef(null)
-  const opener = useRef(null)
-
-  useEffect(() => {
-    const dialog = ref.current
-    opener.current = document.activeElement
-    dialog.showModal()
-    return () => dialog.close()
-  }, [])
-
-  function dismiss() {
-    ref.current.close()
-    opener.current?.focus({ preventScroll: true })
-    onDismiss()
-  }
-
-  return (
-    <dialog ref={ref} className={'modal ' + className} aria-labelledby="modal-title"
-      onCancel={(event) => { event.preventDefault(); dismiss() }}>
-      <Button variant="close" onClick={dismiss} aria-label="Fechar janela" autoFocus>×</Button>
-      <h2 id="modal-title">{title}</h2>
-      {typeof children === 'function' ? children(dismiss) : children}
-    </dialog>
-  )
 }
 
 function Cover({ onStart }) {
@@ -249,20 +223,17 @@ function Proposal({ onYes, onLater }) {
         </Button>
       </div>
       {thinking && (
-        <Modal className="proposal-modal" onDismiss={() => setThinking(false)}
+        <DecisionModal step={attempt} onDismiss={() => setThinking(false)}
           title={<span aria-live="polite">{story.hesitation[attempt].map((line) => <span key={line}>{line}</span>)}</span>}>
           {(dismiss) => (
-            <div className="decision-stage" data-step={attempt}>
-              <img className="pixel peek-sprite" src="/art/espiando.png" alt="" aria-hidden="true" />
-              <div className="decision-tray" aria-hidden="true" />
-              {attempt > 0 && <span className="flight-trail" aria-hidden="true" />}
+            <>
               <Button variant="final-button rose-button dodge-answer" style={{ gridColumn: column, gridRow: row }} onClick={dodge}>
                 Tenho certeza<span aria-hidden="true">…</span>
               </Button>
               <Button variant="final-button cream-button fixed-answer" onClick={dismiss}>Não tenho certeza</Button>
-            </div>
+            </>
           )}
-        </Modal>
+        </DecisionModal>
       )}
     </section>
   )
@@ -367,6 +338,7 @@ function App() {
         )}
       </main>
       <footer><Pixel name="heart" /> {story.dedication}</footer>
+      <MusicPlayer />
     </div>
   )
 }

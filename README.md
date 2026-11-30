@@ -32,9 +32,18 @@ Com `src: ''`, o álbum mostra uma ilustração de câmera com a descrição. Vo
 
 ## Personalizar as fases 2 e 3
 
-- Em `story.dateBook`, no arquivo `src/story.js`, substitua as datas, os títulos e as legendas de exemplo. Coloque as fotos em `public/fotos/` e preencha `src` com um caminho como `'/fotos/foto1.jpg'`. Use `alt` para descrever a foto.
-- Em `story.quiz`, substitua as perguntas e as opções de exemplo. O campo `correct` é o índice da resposta certa, começando em zero. Use `0` para a primeira opção, `1` para a segunda, e assim por diante.
+- Em `story.dateBook`, no arquivo `src/story.js`, edite `src`, `alt`, `date`, `title` e `caption` de cada memória. Coloque as imagens em `public/fotos/`. Use `decorations: ['sanrio']` para a Hello Kitty, My Melody e Kuromi, `['dogs']` para os cachorros, ou `['sanrio', 'dogs']` para os dois temas. As figurinhas ficam em `public/pixels/book-sanrio.png` e `public/pixels/book-dogs.png`.
+- Em `story.quiz`, edite `question` e `options`. Preencha `correctAnswer` com o texto exato da resposta certa. Em `wrongFeedbackByOption`, use o texto exato da opção errada como chave e a frase do pop-up como valor. O campo `wrongFeedback` vale para as outras opções erradas. A ordem das perguntas e das opções é embaralhada.
+- No quiz, `reaction` define a expressão da pergunta. Em `reactionsByOption`, use o texto exato da opção para definir uma expressão específica. Os valores são `sad` (triste), `angry` (bravo), `shy` (envergonhado), `peek` (espiando) e `laugh` (rindo). Os PNGs correspondentes ficam em `public/art/quiz-avatar-*.png`.
 - Jake, os vasos e a banana usam os sprites `jake-*.png`, `vasinho.png` e `banana.png` em `public/pixels/`.
+
+## Configurar a trilha sonora
+
+1. Crie a pasta `public/musicas/` e coloque nela os arquivos MP3. Em `src/playlist.js`, use uma entrada como `{ src: '/musicas/minha-musica.mp3' }` por faixa, na ordem desejada.
+2. Os campos `title`, `artist` e `album` são opcionais. O player lê a capa e os dados da tag ID3 quando a faixa é selecionada. Sem capa embutida, mostra a arte padrão do site.
+3. Para usar uma URL externa, aponte para o MP3 direto. A leitura da capa de outra origem depende da permissão CORS do servidor.
+
+Depois de clicar em **Começar**, o botão ♫ abre o player. **Minimizar** ou **Esc** fecha a tela, e o áudio continua. A reprodução começa ao pressionar **Tocar** ou escolher uma faixa.
 
 ## Publicar na Vercel
 
