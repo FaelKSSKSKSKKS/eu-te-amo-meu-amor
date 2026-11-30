@@ -35,117 +35,82 @@ export const story = {
   photos: [
     { src: '/fotos/buchecha.png', alt: 'Você tem as bochechas mais gostosas do mundo', caption: 'Você é a dona dos olhos mais lindos do mundo. ' },
     { src: '/fotos/momentosincriveis.png', alt: 'Esses são momentos que guardarei para sempre', caption: 'Momentos inesquecíveis ao teu lado.' },
-    { src: '/fotos/bebezaodormindo.jpg', alt: 'Jake, nosso bolinha de pelo descansando', caption: 'Um carinho especial para o Jake, nossa bolinha de pelo  pequeno no tamanho, gigante no espaço que ocupa no nosso coração.' },
-    { src: '/fotos/camillinha-e-doguinho.png', alt: 'Princesinha Camilla com seu companheirinho de quatro patas', caption: 'A nossa princesinha Camilla que sempre vai estar dentro de vc, uma lembrança doce de quando tudo era pequeno até o tamanho das suas aventuras.' },
+    { src: '/fotos/bebezaodormindo.jpg', alt: 'Jake, nosso bolinha de pelo descansando', caption: 'Um carinho especial para o Jake, nosso bolinha de pelo — pequeno no tamanho, gigante no espaço que ocupa no coração.' },
+    { src: '/fotos/camillinha-e-doguinho.png', alt: 'Princesinha Camilla com seu companheirinho de quatro patas', caption: 'A nossa princesinha Camilla: uma lembrança doce de quando tudo era pequenininho — até o tamanho das aventuras.' },
   ],
   // Livro da Fase 2. Coloque as imagens em public/fotos/ e preencha src com
   // '/fotos/foto1.jpg', '/fotos/foto2.jpg' etc. Com src vazio aparece um espaço
   // reservado. Edite a data, o título, a descrição da imagem (alt) e a legenda.
   dateBook: [
-{
-  src: '/fotos/primeira.jpg', alt: "Jake, a nossa bolinha de pelo, fazendo sua estreia entre as lembranças", date: '12/08/2025', title: "Um começo cheio de carinho", caption: "Aqui foi onde tudo começou, meu amor por você e pela nossa bolinha de pelo"
-},
-{
-  src: '/fotos/segundo.jpg', alt: "Um momento do nosso cantinho e das coisas que fazem parte da gente", date: '19/09/2025', title: "Nosso cantinho, nosso mundo", caption: "Existem dias que tudo que precisamos é do carinho e companhia um do outro. São esses momentos que tornam a nossa rotina que viram um tesouro."
-},
-{
-  src: '/fotos/terceiro.jpg', alt: "Um momento de aconchego para guardar com carinho", date: '13/10/2025', title: "Um carinho que fica.", caption: "Tem carinho que parece abraço em forma de fotografia. Mesmo de longe eu consigo sentir o carinho e amor que você tem pelo Jake."
-},
-{
-  src: '/fotos/quarto.jpg', alt: "Um detalhe fofo e cheio de personalidade", date: '13/11/2025', title: "Detalhes que têm a nossa cara", caption: "Até os detalhes mais inesperados acabam contando um pouquinho da nossa história. Inclusive aumentando a compatibildade dos nossos gostos,."
-},
-{
-  src: '/fotos/quinto.jpg', alt: "Um retrato seu para eu sempre lembrar desse jeitinho único", date: '12/12/2025', title: "Você, do jeitinho que eu amo", caption: "Um registro seu que merece morar aqui porque seu jeito, sua presença e até os instantes distraídos são especiais para mim, essa foto marcou uma fase da nossa relação."
-},
-{
-  src: '/fotos/sexta.jpg', alt: "Um registro especial seu", date: '10/01/2026', title: "Um olhar que eu reconheço de longe", caption: "Entre tantos registros, esse guarda um pedacinho de você. E eu escolheria encontrar esse olhar em qualquer lugar, pra sempre lembrar do dia que você fez essa carinha de malvada."
-},
-{
-  src: '/fotos/setima.jpg', alt: "Um instante guardado no nosso álbum", date: '11/02/2026', title: "Um instante de caos", caption: "Nem toda lembrança precisa de grandes acontecimentos. Mas um dia em que você se machucou e tudo que você pediu foi por mim ao teu lado."
-},
-{
-  src: '/fotos/oitavo.png', alt: "Um detalhe especial desta fase", date: '04/03/2026', title: "Pequenos detalhes, grandes lembranças", caption: "As coisas delicadas também merecem espaço no nosso livro. Um pedacinho de beleza para lembrar que a nossa história vive até mesmo nos pequenos detalhes."
-},
-{
-  src: '/fotos/nona.png', alt: "Um registro cheio de pequenos detalhes", date: '29/04/2026', title: "Um carinho em cada detalhe", caption: "Tem lembranças que a gente guarda pelo sentimento que despertam. Essa fica aqui como mais um pedacinho de você."
-},
-{
-  src: '/fotos/decima.jpg', alt: "Jake, nossa bolinha de pelo, posando para o álbum", date: '01/05/2026', title: "Jake, o dono da fofura(mesmo molhado com esses olhos)", caption: "E claro que nosso bebê não ia ficar de fora. Nossa bolinha de pelo tem talento para transformar qualquer pose em uma lembrança impossível de não amar (até mesmo as zoadas KKKKK)."
-},
-{
-  src: '/fotos/decima primeira.jpg', alt: "Um pedacinho de um dia que merece ser lembrado", date: '13/05/2026', title: "Um cenário que virou memória", caption: "Um registro de um momento que merece ficar guardado. Que a gente continue colecionando lugares, experiências e histórias para contar, fico grato em saber que estive do seu lado durante todo esse tempo e passei por essas fases com você."
-},
-{
-  src: '/fotos/decima segunda.jpg', alt: "Uma lembrança deliciosa para completar o álbum", date: '01/06/2026', title: "Um sabor de felicidade", caption: "Tem momentos que também ficam na memória pelo que a gente compartilha à mesa. Mais uma lembrança gostosa da nossa caminhada."
-},
-{
-  src: '/fotos/decima terceira.jpg', alt: "Um detalhe delicado para guardar", date: '06/08/2026', title: "Um toque de delicadeza", caption: "Pequenos gestos, detalhes e cuidados também contam histórias. Essa página fica para lembrar da beleza que existe nas coisas simples, até mesmo em uma simples incial na sua unha."
-},
-{
-  src: '/fotos/decima quarta.png', alt: "Uma coleção de pequenos registros especiais", date: '01/09/2026', title: "Memórias em pequenos quadros", caption: "Um conjunto de pedacinhos que, juntos, contam mais do que uma foto sozinha. Cada detalhe tem seu lugar na nossa história e esse fundo marcou uma época do meu computador também."
-},
-{
-  src: '/fotos/decima quinta.jpg', alt: "Um presente e a expectativa de um momento feliz", date: '11/09/2026', title: "Uma surpresa para guardar", caption: "Tem presentes que são especiais antes mesmo de serem abertos. Que essa lembrança represente a alegria de surpreender e cuidar."
-},
-{
-  src: '/fotos/decima sexta.jpeg', alt: "Jake, a bolinha de pelo mais querida do nosso álbum", date: '10/10/2026', title: "Jake, nosso pacotinho de amor", caption: "Olha ele de novo amor, o Jake nossa eterna bolinha de pelo prova que fofura também merece página de destaque e moldura caprichada (Eu sou completamente apaixonado por essa foto)."
-},
-{
-  src: '/fotos/decima setima.gif', alt: "Um último registro desta sequência e o começo de muitas outras memórias", date: '30/11/2026', title: "E a nossa história continua…", caption: "Chegamos à décima sétima lembrança, mas não ao fim. Ainda temos tantos dias para viver, fotos para tirar e capítulos para escrever juntinhos. (você estava maravilhosa nesse vídeo, assim como em todo os outros EU TE AMO MEU AMOR!!!)"
-}
+    { src: '/fotos/primeira.jpg', alt: "Jake, o nosso bolinha de pelo, fazendo sua estreia entre as lembranças", date: '12/08/2025', title: "Um começo cheio de carinho", caption: "Até os dias mais simples ficam especiais quando a lembrança tem você. Que essa seja só a primeira de muitas páginas bonitas da nossa história." },
+    { src: '/fotos/segundo.jpg', alt: "Um momento do nosso cantinho e das coisas que fazem parte da gente", date: '19/09/2025', title: "Nosso cantinho, nosso mundo", caption: "Tem dias em que basta dividir o mesmo espaço e aproveitar a companhia. São esses pedacinhos da rotina que também viram tesouro." },
+    { src: '/fotos/terceiro.jpg', alt: "Um momento de aconchego para guardar com carinho", date: '13/10/2025', title: "Um aconchego que fica", caption: "Tem carinho que parece abraço em forma de fotografia. Que a gente nunca perca esse jeitinho de encontrar paz nos pequenos momentos." },
+    { src: '/fotos/quarto.jpg', alt: "Um detalhe fofo e cheio de personalidade", date: '13/11/2025', title: "Detalhes que têm a nossa cara", caption: "Até os detalhes mais inesperados acabam contando um pouquinho da nossa história. O importante é que são lembranças nossas." },
+    { src: '/fotos/quinto.jpg', alt: "Um retrato seu para eu sempre lembrar desse jeitinho único", date: '12/12/2025', title: "Você, do jeitinho que eu amo", caption: "Um registro seu que merece morar aqui: porque seu jeito, sua presença e até os instantes distraídos são especiais para mim." },
+    { src: '/fotos/sexta.jpg', alt: "Um registro especial seu", date: '10/01/2026', title: "Um olhar que eu reconheço", caption: "Entre tantos registros, esse guarda um pedacinho de você. E eu escolheria encontrar esse olhar em qualquer lugar." },
+    { src: '/fotos/setima.jpg', alt: "Um instante guardado no nosso álbum", date: '11/02/2026', title: "Um instante só nosso", caption: "Nem toda lembrança precisa de grandes acontecimentos. Às vezes, uma imagem já basta para trazer de volta uma sensação boa." },
+    { src: '/fotos/oitavo.png', alt: "Um detalhe especial desta fase", date: '04/03/2026', title: "Pequenos detalhes, grandes lembranças", caption: "As coisas delicadas também merecem espaço no nosso livro. Um pedacinho de beleza para lembrar que a nossa história vive nos detalhes." },
+    { src: '/fotos/nona.png', alt: "Um registro cheio de pequenos detalhes", date: '29/04/2026', title: "Um carinho em cada detalhe", caption: "Tem lembranças que a gente guarda pelo sentimento que despertam. Essa fica aqui como mais um pedacinho da nossa aventura." },
+    { src: '/fotos/decima.jpg', alt: "Jake, nosso bolinha de pelo, posando para o álbum", date: '01/05/2026', title: "Jake, o dono da fofura", caption: "E claro que o Jake não podia ficar de fora! Nosso bolinha de pelo tem talento para transformar qualquer pose em uma lembrança impossível de não amar." },
+    { src: '/fotos/decima primeira.jpg', alt: "Um pedacinho de um dia que merece ser lembrado", date: '13/05/2026', title: "Um cenário que virou memória", caption: "Um registro de um momento que merece ficar guardado. Que a gente continue colecionando lugares, experiências e histórias para contar." },
+    { src: '/fotos/decima segunda.jpg', alt: "Uma lembrança deliciosa para completar o álbum", date: '01/06/2026', title: "Um sabor de felicidade", caption: "Tem momentos que também ficam na memória pelo que a gente compartilha à mesa. Mais uma lembrança gostosa da nossa caminhada." },
+    { src: '/fotos/decima terceira.jpg', alt: "Um detalhe delicado para guardar", date: '06/08/2026', title: "Um toque de delicadeza", caption: "Pequenos gestos, detalhes e cuidados também contam histórias. Essa página fica para lembrar da beleza que existe nas coisas simples." },
+    { src: '/fotos/decima quarta.png', alt: "Uma coleção de pequenos registros especiais", date: '01/09/2026', title: "Memórias em pequenos quadros", caption: "Um conjunto de pedacinhos que, juntos, contam mais do que uma foto sozinha. Cada detalhe tem seu lugar na nossa história." },
+    { src: '/fotos/decima quinta.jpg', alt: "Um presente e a expectativa de um momento feliz", date: '11/09/2026', title: "Uma surpresa para guardar", caption: "Tem presentes que são especiais antes mesmo de serem abertos. Que essa lembrança represente a alegria de surpreender e cuidar." },
+    { src: '/fotos/decima sexta.jpeg', alt: "Jake, o bolinha de pelo mais querido do nosso álbum", date: '10/10/2026', title: "Jake, nosso pacotinho de amor", caption: "Olha ele de novo! O Jake — nosso eterno bolinha de pelo — prova que fofura também merece página de destaque e moldura caprichada." },
+    { src: '/fotos/decima setima.mp4', alt: "Um último registro desta sequência — e o começo de muitas outras memórias", date: '30/11/2026', title: "E a nossa história continua…", caption: "Chegamos à décima sétima lembrança, mas não ao fim. Ainda temos tantos dias para viver, fotos para tirar e capítulos para escrever juntinhos." }
   ],
-  // Quiz da Fase 3. Troque os exemplos pelas histórias de vocês. Em correct,
-  // use a posição da opção certa, começando do zero: primeira = 0, segunda = 1.
+  // Quiz da Fase 3. A resposta correta é identificada pelo texto, não pela posição.
 quiz: [
   {
     question: 'Qual é o meu anime favorito?',
     options: ['Dragon Ball', 'Naruto', 'Tokyo Ghoul', 'Chainsaw Man'],
-    correct: 2
+    correctAnswer: 'Tokyo Ghoul'
   },
   {
     question: 'Qual é a minha comida favorita?',
     options: ['Strogonoff', 'Purê de batata', 'Sua buceta', 'KFC'],
-    correct: 0
+    correctAnswer: 'Strogonoff'
   },
   {
     question: 'Qual foi a música que marcou nossa história?',
     options: ['Poison', 'On Fye', '4u', 'I Just Wanted to Be Yours'],
-    correct: 0
+    correctAnswer: 'Poison'
   },
   {
     question: 'Qual jogo marcou a nossa história?',
     options: ['Steal a Brainrot', 'Valorant', 'Heartopia', 'It Takes Two'],
-    correct: 0
+    correctAnswer: 'Steal a Brainrot'
   },
   {
     question: 'Qual foi o primeiro presente que te dei?',
     options: ['Skin da Miku', 'Vibrador', 'Skin no Valorant', 'Notebook'],
-    correct: 0
+    correctAnswer: 'Skin da Miku'
   },
   {
     question: 'Qual foi o nosso melhor GF?',
     options: ['Todos', 'O primeiro', 'Com sua mãe em casa', 'No chuveiro com vibrador'],
-    correct: 1
+    correctAnswer: 'O primeiro'
   },
   {
     question: 'Qual foi o primeiro filme que a gente assistiu?',
     options: ['Saw X', 'Sonic', 'Chainsaw Man', 'How to Train Your Dragon'],
-    correct: 0
+    correctAnswer: 'Saw X'
   },
   {
     question: 'O que eu tenho fobia?',
     options: ['Gordo', 'Aranha', 'Viado', 'TODOS'],
-    correct: 3
+    correctAnswer: 'TODOS'
   },
   {
     question: 'Qual é o meu maior sonho?',
     options: ['Viajar o mundo', 'Ganhar dinheiro', 'Ter filhos', 'Perder a fobia social'],
-    correct: 2
+    correctAnswer: 'Ter filhos'
   },
   {
     question: 'Quem sempre quer participar dos nossos momentos?',
     options: ['O Jake', 'A Dani', 'O Gatinho da varanda', 'O Seu sono'],
-    correct: 0
+    correctAnswer: 'O Jake'
   }
 ],
   proposal: 'Quer namorar comigo?',

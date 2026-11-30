@@ -20,7 +20,10 @@ export function Particles({ hearts = false }) {
 
 export function Photo({ photo }) {
   const [failed, setFailed] = useState(false)
+  const isVideo = /\.mp4(?:$|\?)/i.test(photo.src || '')
   return photo.src && !failed
-    ? <img src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
+    ? isVideo
+      ? <video src={photo.src} aria-label={photo.alt} autoPlay loop muted playsInline preload="auto" onError={() => setFailed(true)} />
+      : <img src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
     : <div className="photo-placeholder"><Pixel name="camera" /><span>{photo.alt}</span></div>
 }

@@ -1195,6 +1195,8 @@ footer .pixel { width: 13px; }
 .right-page .page-number { right: 50%; }
 .enchiridion-photo { margin: 14px 0 8px; padding: 7px; border: 1px solid #b58d65; background: #fff1d6; box-shadow: 2px 3px 7px #63432c55; transform: rotate(1deg); }
 .enchiridion-photo > img, .enchiridion-photo .photo-placeholder { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
+.enchiridion-photo > video { display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; image-rendering: auto; filter: none; }
+.enchiridion-photo > img { image-rendering: auto; filter: none; }
 .enchiridion-photo .photo-placeholder { display: grid; place-content: center; justify-items: center; gap: 7px; color: #846044; background: #e8d2ae; font: 11px "DM Sans", sans-serif; overflow-wrap: anywhere; text-align: center; }
 .enchiridion-photo .photo-placeholder .pixel { width: 30px; }
 .photo-caption { color: #77543c; font: italic 11px/1.4 "DM Sans", sans-serif; text-align: center; }

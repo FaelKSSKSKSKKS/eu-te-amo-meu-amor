@@ -98,16 +98,16 @@ function QuizQuestion({ entry, index, total, onContinue }) {
       <h2 ref={heading} tabIndex={-1} id="quiz-question">{entry.question}</h2>
       <div className="quiz-options" role="group" aria-labelledby="quiz-question">
         {entry.options.map((option, choice) => (
-          <Button key={choice} variant="secondary quiz-option"
-            data-result={correct && choice === entry.correct ? 'correct' : misses.includes(choice) ? 'miss' : undefined}
-            aria-disabled={correct || misses.includes(choice)}
+          <Button key={option} variant="secondary quiz-option"
+            data-result={correct && option === entry.correctAnswer ? 'correct' : misses.includes(option) ? 'miss' : undefined}
+            aria-disabled={correct || misses.includes(option)}
             onClick={() => {
-              if (correct || misses.includes(choice)) return
-              if (choice === entry.correct) setCorrect(true)
-              else setMisses((previous) => [...previous, choice])
+              if (correct || misses.includes(option)) return
+              if (option === entry.correctAnswer) setCorrect(true)
+              else setMisses((previous) => [...previous, option])
             }}>
             {option}
-            {misses.includes(choice) && <span className="sr-only">, resposta incorreta</span>}
+            {misses.includes(option) && <span className="sr-only">, resposta incorreta</span>}
           </Button>
         ))}
       </div>
@@ -122,14 +122,26 @@ function QuizQuestion({ entry, index, total, onContinue }) {
   )
 }
 
+function shuffle(items) {
+  const shuffled = [...items]
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
 export function CoupleQuiz({ onWin }) {
   const [index, setIndex] = useState(0)
-  const { quiz } = story
+  const [questions] = useState(() => shuffle(story.quiz).map((entry) => ({
+    ...entry,
+    options: shuffle(entry.options),
+  })))
   return (
     <>
       <p className="lead">Será que você lembra desses detalhes da nossa história?</p>
-      <QuizQuestion key={index} entry={quiz[index]} index={index} total={quiz.length}
-        onContinue={index === quiz.length - 1 ? onWin : () => setIndex(index + 1)} />
+      <QuizQuestion key={questions[index].question} entry={questions[index]} index={index} total={questions.length}
+        onContinue={index === questions.length - 1 ? onWin : () => setIndex(index + 1)} />
     </>
   )
 }
