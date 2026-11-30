@@ -40,7 +40,7 @@ export function DateBook({ onContinue }) {
           <p className="book-kicker"><Pixel name="pink-star" /> REGISTROS DE UMA GRANDE AVENTURA</p>
           <div className="enchiridion-book" ref={book} tabIndex={-1} aria-label="Livro aberto da nossa história">
             <div className="book-spine" aria-hidden="true" />
-            <article className="enchiridion-page left-page" key={'left-' + page + direction}>
+            <article className={`enchiridion-page left-page page-theme-${page % 4}`} key={'left-' + page + direction}>
               <span className="page-corner">✦</span>
               <p className="page-eyebrow">CAPÍTULO {String(page + 1).padStart(2, '0')}</p>
               <div className="page-emblem"><Pixel name="elefantinho" /></div>
@@ -51,11 +51,11 @@ export function DateBook({ onContinue }) {
               <p className="page-signature">Com amor, para sempre ♡</p>
               <span className="page-number">{page * 2 + 1}</span>
             </article>
-            <article className="enchiridion-page right-page" key={'right-' + page + direction} data-direction={direction}>
+            <article className={`enchiridion-page right-page page-theme-${page % 4}`} key={'right-' + page + direction} data-direction={direction}>
               <span className="page-corner">✦</span>
               <figure className="enchiridion-photo"><Photo photo={entry} /></figure>
               <p className="photo-caption">{entry.alt}</p>
-              <div className="page-doodle" aria-hidden="true">✧ ♡ ✧</div>
+              <div className="page-doodle" aria-hidden="true"><span>✧</span><span className="doodle-heart">♡</span><span>✧</span><span className="doodle-paw">🐾</span></div>
               <span className="page-number">{page * 2 + 2}</span>
             </article>
           </div>

@@ -722,7 +722,7 @@ h1 em { color: var(--pink); font-style: normal; }
 .polaroid:nth-child(even) { transform: rotate(2deg); }
 .polaroid:hover { outline: 2px solid #f79dce; outline-offset: 2px; }
 .polaroid > img, .photo-placeholder { width: 100%; aspect-ratio: 1; object-fit: cover; background: #352243; image-rendering: pixelated; }
-.photo-placeholder { display: grid; gap: 6px; place-content: center; justify-items: center; color: #f2cde7; font-size: 13px; }
+.photo-placeholder { display: grid; gap: 6px; place-content: center; justify-items: center; color: #e6d4c0; font-size: 13px; }
 .photo-placeholder .pixel { width: 38px; }
 .caption { padding: 10px 3px 3px; font-size: 13px; font-weight: 700; line-height: 1.35; }
 @keyframes appear { from { opacity: 0; translate: 0 14px; } }
@@ -1077,7 +1077,7 @@ footer .pixel { width: 13px; }
   border: 0;
   background: transparent;
   cursor: pointer;
-  filter: drop-shadow(5px 7px 0 #100a1d) drop-shadow(0 0 18px #e9a2c84a);
+  filter: saturate(.72) sepia(.08) drop-shadow(5px 7px 0 #100a1d) drop-shadow(0 0 10px #c9a98b35);
   transition: transform .25s ease, filter .25s ease;
 }
 .enchiridion-cover:hover { transform: translateY(-5px) rotate(-1deg); }
@@ -1097,7 +1097,7 @@ footer .pixel { width: 13px; }
   padding: 9px 8px;
   border: 2px solid #d6b477;
   border-radius: 5px;
-  background: linear-gradient(135deg, #503044ed, #281d35f2);
+  background: linear-gradient(135deg, #80664bdc, #574638e8);
   box-shadow: 0 3px 0 #241522, inset 0 0 0 2px #ffffff20, 0 0 12px #160d1880;
   font-size: clamp(16px, 3.6vw, 22px);
   font-weight: 900;
@@ -1108,7 +1108,7 @@ footer .pixel { width: 13px; }
   padding: 5px 7px;
   border: 1px solid #d6b477;
   border-radius: 3px;
-  background: #38263be8;
+  background: #75604bdc;
   font: 800 10px/1.2 "DM Sans", sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1117,7 +1117,7 @@ footer .pixel { width: 13px; }
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #f2cde7;
+  color: #e6d4c0;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .13em;
@@ -1188,7 +1188,7 @@ footer .pixel { width: 13px; }
 .enchiridion-page h2 { margin: 9px 0; color: #4c3026; font: 500 clamp(19px, 3.3vw, 28px)/1.08 var(--display); text-align: center; overflow-wrap: anywhere; }
 .ornament-line { display: flex; align-items: center; gap: 8px; color: #a27651; margin: 12px 0; }
 .ornament-line::before, .ornament-line::after { content: ""; height: 1px; flex: 1; background: #b18b67; }
-.page-note { color: #624737; font: 500 clamp(12px, 1.8vw, 14px)/1.55 "DM Sans", sans-serif; text-align: center; white-space: pre-wrap; }
+.page-note { color: #624737; font: 500 clamp(15px, 2vw, 17px)/1.6 "DM Sans", sans-serif; text-align: center; white-space: pre-wrap; }
 .page-signature { margin-top: 18px; color: #946b50; font: italic 12px var(--display); text-align: center; }
 .page-number { position: absolute; bottom: 8px; color: #987657; font: 10px "DM Sans", sans-serif; }
 .left-page .page-number { left: 50%; }
@@ -1201,15 +1201,15 @@ footer .pixel { width: 13px; }
 .page-doodle { margin-top: 12px; color: #a87958; font-size: 19px; text-align: center; letter-spacing: .4em; }
 .enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(94vw, 920px); }
 .enchiridion-controls .button { min-height: 43px; padding-inline: clamp(9px, 2vw, 17px); }
-.enchiridion-controls p { color: #f4d9eb; font-size: 12px; white-space: nowrap; }
+.enchiridion-controls p { color: #eadcc9; font-size: 12px; white-space: nowrap; }
 .enchiridion-controls .button:disabled { opacity: .45; cursor: not-allowed; }
-.close-book-link { color: #d9b9d3; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.close-book-link { color: #e2d2bd; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .enchiridion-book { min-height: 340px; padding: 8px; border-width: 4px; }
   .enchiridion-page { min-height: 322px; padding: 17px 13px 24px; }
   .left-page { padding-right: 15px; }
   .right-page { padding-left: 15px; }
-  .page-note { font-size: 11px; }
+  .page-note { font-size: 14px; line-height: 1.5; }
   .page-signature { font-size: 10px; }
   .enchiridion-photo { margin-top: 22px; padding: 4px; }
   .enchiridion-controls .button { font-size: 12px; }
@@ -1218,5 +1218,26 @@ footer .pixel { width: 13px; }
   .enchiridion-book { min-height: 290px; }
   .enchiridion-page { min-height: 272px; padding-inline: 7px; }
   .enchiridion-page h2 { font-size: 17px; }
-  .page-note { font-size: 10px; }
+  .page-note { font-size: 12px; line-height: 1.45; }
 }
+
+/* Detalhes delicados do álbum: identidade visual suave sem disputar com as fotos. */
+.enchiridion-stage { --album-accent: #a98260; }
+.enchiridion-book { --paper: #f4e5c9; border-color: #72533c; box-shadow: 0 7px 0 #281a22, 0 15px 25px #09061170, inset 0 0 0 2px #d2b58a; }
+.enchiridion-page { background-color: #f4e5c9; background-image: radial-gradient(ellipse at 15% 10%, #fff9e9b0, transparent 40%), radial-gradient(ellipse at 90% 90%, #c59b6a35, transparent 45%), repeating-linear-gradient(0deg, #8e6a450c 0 1px, transparent 1px 4px), linear-gradient(135deg, #f8ebd2, #efdbb8); }
+.enchiridion-page::after { content: ""; position: absolute; inset: 12px; border: 1px solid #b9957040; border-radius: 2px; pointer-events: none; }
+.page-theme-1 { --theme-mark: "♡"; }
+.page-theme-2 { --theme-mark: "✦"; }
+.page-theme-3 { --theme-mark: "🐾"; }
+.page-theme-0 { --theme-mark: "✧"; }
+.page-emblem { position: relative; }
+.page-emblem::after { content: var(--theme-mark); position: absolute; margin-left: 88px; margin-top: 34px; color: #b18b69; opacity: .62; font: 15px "DM Sans", sans-serif; }
+.enchiridion-photo { position: relative; margin-inline: 3px; padding: 8px; border-color: #c6a77f; background: #fff8e9; box-shadow: 2px 3px 7px #63432c35; }
+.enchiridion-photo::before, .enchiridion-photo::after { content: "✦"; position: absolute; color: #b18b69; font-size: 12px; opacity: .8; }
+.enchiridion-photo::before { top: 4px; left: 4px; }
+.enchiridion-photo::after { right: 4px; bottom: 4px; }
+.page-doodle { display: flex; align-items: center; justify-content: center; gap: 15px; color: #a98260; font-size: 16px; letter-spacing: 0; opacity: .82; }
+.page-doodle .doodle-heart { font-size: 17px; }
+.page-doodle .doodle-paw { font-size: 13px; opacity: .75; }
+.photo-caption { padding-inline: 8px; color: #80644b; }
+@media (max-width: 600px) { .enchiridion-page::after { inset: 7px; } .page-emblem::after { margin-left: 72px; } }
