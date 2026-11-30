@@ -1063,7 +1063,7 @@ footer .pixel { width: 13px; }
 
 /* Livro de aventuras personalizado */
 .enchiridion-stage {
-  width: min(100%, 760px);
+  width: min(100%, 980px);
   margin: 0 auto;
   display: grid;
   justify-items: center;
@@ -1071,7 +1071,7 @@ footer .pixel { width: 13px; }
 }
 .enchiridion-cover {
   position: relative;
-  width: clamp(190px, 48vw, 285px);
+  width: clamp(230px, 54vw, 340px);
   padding: 0;
   aspect-ratio: 310 / 412;
   border: 0;
@@ -1085,15 +1085,34 @@ footer .pixel { width: 13px; }
 .enchiridion-cover .cover-title,
 .enchiridion-cover .cover-subtitle {
   position: absolute;
-  left: 17%;
-  right: 17%;
-  color: #2d1a26;
+  left: 13%;
+  right: 13%;
+  color: #fff0cf;
   font-family: var(--display);
   text-align: center;
-  text-shadow: 0 1px #e8cba7;
+  text-shadow: 2px 2px 0 #321d28, -1px -1px 0 #321d28, 0 3px 7px #160d18;
 }
-.enchiridion-cover .cover-title { top: 18%; font-size: clamp(17px, 4vw, 24px); line-height: 1.05; }
-.enchiridion-cover .cover-subtitle { bottom: 17%; font: 700 10px/1.2 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.enchiridion-cover .cover-title {
+  top: 17%;
+  padding: 9px 8px;
+  border: 2px solid #d6b477;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #503044ed, #281d35f2);
+  box-shadow: 0 3px 0 #241522, inset 0 0 0 2px #ffffff20, 0 0 12px #160d1880;
+  font-size: clamp(16px, 3.6vw, 22px);
+  font-weight: 900;
+  line-height: 1.12;
+}
+.enchiridion-cover .cover-subtitle {
+  bottom: 16%;
+  padding: 5px 7px;
+  border: 1px solid #d6b477;
+  border-radius: 3px;
+  background: #38263be8;
+  font: 800 10px/1.2 "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
 .book-kicker {
   display: flex;
   align-items: center;
@@ -1111,8 +1130,8 @@ footer .pixel { width: 13px; }
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: min(100%, 700px);
-  min-height: 330px;
+  width: min(94vw, 920px);
+  min-height: 440px;
   padding: 13px;
   border: 5px solid #65412f;
   border-radius: 8px 13px 13px 8px;
@@ -1136,8 +1155,8 @@ footer .pixel { width: 13px; }
 .enchiridion-page {
   position: relative;
   min-width: 0;
-  min-height: 302px;
-  padding: clamp(13px, 3vw, 25px);
+  min-height: 412px;
+  padding: clamp(18px, 3.5vw, 32px);
   color: var(--ink-book);
   background:
     radial-gradient(ellipse at 15% 10%, #fff8df9c, transparent 40%),
@@ -1164,7 +1183,7 @@ footer .pixel { width: 13px; }
 .right-page .page-corner { right: 10px; }
 .page-eyebrow { margin: 6px 0 12px; color: #9b6d4b; font: 800 9px/1.2 "DM Sans", sans-serif; letter-spacing: .16em; text-align: center; }
 .page-emblem { display: grid; place-items: center; margin: 4px auto 10px; }
-.page-emblem .pixel { width: 37px; filter: sepia(.4); }
+.page-emblem .pixel { width: clamp(48px, 6vw, 68px); filter: drop-shadow(0 3px 2px #69472b55); image-rendering: pixelated; }
 .page-date { color: #98674a; font: 700 11px/1.2 "DM Sans", sans-serif; text-align: center; }
 .enchiridion-page h2 { margin: 9px 0; color: #4c3026; font: 500 clamp(19px, 3.3vw, 28px)/1.08 var(--display); text-align: center; overflow-wrap: anywhere; }
 .ornament-line { display: flex; align-items: center; gap: 8px; color: #a27651; margin: 12px 0; }
@@ -1180,14 +1199,14 @@ footer .pixel { width: 13px; }
 .enchiridion-photo .photo-placeholder .pixel { width: 30px; }
 .photo-caption { color: #77543c; font: italic 11px/1.4 "DM Sans", sans-serif; text-align: center; }
 .page-doodle { margin-top: 12px; color: #a87958; font-size: 19px; text-align: center; letter-spacing: .4em; }
-.enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(100%, 700px); }
+.enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(94vw, 920px); }
 .enchiridion-controls .button { min-height: 43px; padding-inline: clamp(9px, 2vw, 17px); }
 .enchiridion-controls p { color: #f4d9eb; font-size: 12px; white-space: nowrap; }
 .enchiridion-controls .button:disabled { opacity: .45; cursor: not-allowed; }
 .close-book-link { color: #d9b9d3; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
-  .enchiridion-book { min-height: 270px; padding: 8px; border-width: 4px; }
-  .enchiridion-page { min-height: 250px; padding: 13px 10px 20px; }
+  .enchiridion-book { min-height: 340px; padding: 8px; border-width: 4px; }
+  .enchiridion-page { min-height: 322px; padding: 17px 13px 24px; }
   .left-page { padding-right: 15px; }
   .right-page { padding-left: 15px; }
   .page-note { font-size: 11px; }
@@ -1196,8 +1215,8 @@ footer .pixel { width: 13px; }
   .enchiridion-controls .button { font-size: 12px; }
 }
 @media (max-width: 350px) {
-  .enchiridion-book { min-height: 240px; }
-  .enchiridion-page { min-height: 222px; padding-inline: 7px; }
+  .enchiridion-book { min-height: 290px; }
+  .enchiridion-page { min-height: 272px; padding-inline: 7px; }
   .enchiridion-page h2 { font-size: 17px; }
   .page-note { font-size: 10px; }
 }

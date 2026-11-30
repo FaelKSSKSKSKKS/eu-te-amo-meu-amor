@@ -43,7 +43,7 @@ export function DateBook({ onContinue }) {
             <article className="enchiridion-page left-page" key={'left-' + page + direction}>
               <span className="page-corner">✦</span>
               <p className="page-eyebrow">CAPÍTULO {String(page + 1).padStart(2, '0')}</p>
-              <div className="page-emblem"><Pixel name="estrela-amor" /></div>
+              <div className="page-emblem"><Pixel name="elefantinho" /></div>
               <p className="page-date">{entry.date}</p>
               <h2>{entry.title}</h2>
               <div className="ornament-line"><span>✧</span></div>
