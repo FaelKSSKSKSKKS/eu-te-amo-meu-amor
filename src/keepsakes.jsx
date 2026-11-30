@@ -3,8 +3,10 @@ import { story } from './story.js'
 import { Button, Photo, Pixel } from './ui.jsx'
 
 export function DateBook({ onContinue }) {
+  const [opened, setOpened] = useState(false)
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState('next')
+  const book = useRef(null)
   const { dateBook } = story
   const entry = dateBook[page]
   const lastPage = page === dateBook.length - 1
@@ -12,34 +14,66 @@ export function DateBook({ onContinue }) {
   function turn(offset) {
     if (page + offset < 0 || page + offset >= dateBook.length) return
     setDirection(offset > 0 ? 'next' : 'previous')
-    setPage(page + offset)
+    setPage((current) => current + offset)
+  }
+
+  function openBook() {
+    setOpened(true)
+    window.setTimeout(() => book.current?.focus(), 80)
   }
 
   return (
-    <>
-      <p className="lead">Algumas datas que eu quero guardar com você.</p>
-      <div className="date-book">
-        <article className="book-page" key={page} data-direction={direction}>
-          <figure className="book-photo"><Photo photo={entry} /></figure>
-          <div className="book-copy">
-            <Pixel name="pink-star" />
-            <p className="book-date">{entry.date}</p>
-            <h2>{entry.title}</h2>
-            <p>{entry.caption}</p>
+    <section className={'enchiridion-stage' + (opened ? ' is-open' : '')}>
+      {!opened ? (
+        <>
+          <p className="lead">Algumas histórias merecem ser guardadas em um lugar especial.</p>
+          <button type="button" className="enchiridion-cover" onClick={openBook}
+            aria-label="Abrir o livro da nossa história">
+            <img src="/art/enchiridion-capa.png" alt="Capa ilustrada do livro Enchiridion" />
+            <span className="cover-title">O livro da nossa aventura</span>
+            <span className="cover-subtitle">Edição especial · Nós dois</span>
+          </button>
+          <Button onClick={openBook}>Abrir nosso livro <span aria-hidden="true">→</span></Button>
+        </>
+      ) : (
+        <>
+          <p className="book-kicker"><Pixel name="pink-star" /> REGISTROS DE UMA GRANDE AVENTURA</p>
+          <div className="enchiridion-book" ref={book} tabIndex={-1} aria-label="Livro aberto da nossa história">
+            <div className="book-spine" aria-hidden="true" />
+            <article className="enchiridion-page left-page" key={'left-' + page + direction}>
+              <span className="page-corner">✦</span>
+              <p className="page-eyebrow">CAPÍTULO {String(page + 1).padStart(2, '0')}</p>
+              <div className="page-emblem"><Pixel name="estrela-amor" /></div>
+              <p className="page-date">{entry.date}</p>
+              <h2>{entry.title}</h2>
+              <div className="ornament-line"><span>✧</span></div>
+              <p className="page-note">{entry.caption}</p>
+              <p className="page-signature">Com amor, para sempre ♡</p>
+              <span className="page-number">{page * 2 + 1}</span>
+            </article>
+            <article className="enchiridion-page right-page" key={'right-' + page + direction} data-direction={direction}>
+              <span className="page-corner">✦</span>
+              <figure className="enchiridion-photo"><Photo photo={entry} /></figure>
+              <p className="photo-caption">{entry.alt}</p>
+              <div className="page-doodle" aria-hidden="true">✧ ♡ ✧</div>
+              <span className="page-number">{page * 2 + 2}</span>
+            </article>
           </div>
-        </article>
-      </div>
-      <nav className="book-controls" aria-label="Páginas do livro de fotos">
-        <Button variant="secondary book-arrow" onClick={() => turn(-1)} aria-disabled={page === 0}>
-          <span aria-hidden="true">←</span> Anterior
-        </Button>
-        <p role="status" aria-atomic="true"><span className="sr-only">Página </span>{page + 1} de {dateBook.length}<span className="sr-only">. {entry.title}</span></p>
-        <Button variant="secondary book-arrow" onClick={() => turn(1)} aria-disabled={lastPage}>
-          Próxima <span aria-hidden="true">→</span>
-        </Button>
-      </nav>
-      {lastPage && <Button onClick={onContinue}>Ir para a Fase 3 <span aria-hidden="true">→</span></Button>}
-    </>
+          <nav className="enchiridion-controls" aria-label="Navegação do livro">
+            <Button variant="secondary book-arrow" onClick={() => turn(-1)} disabled={page === 0}>
+              <span aria-hidden="true">←</span> Anterior
+            </Button>
+            <p role="status">Memória {page + 1} de {dateBook.length}</p>
+            {lastPage
+              ? <Button onClick={onContinue}>Próximo capítulo <span aria-hidden="true">→</span></Button>
+              : <Button onClick={() => turn(1)}>Virar página <span aria-hidden="true">→</span></Button>}
+          </nav>
+          <button type="button" className="close-book-link" onClick={() => { setOpened(false); setPage(0) }}>
+            Fechar o livro
+          </button>
+        </>
+      )}
+    </section>
   )
 }
 

@@ -1059,3 +1059,145 @@ footer .pixel { width: 13px; }
   }
 }
 
+
+
+/* Livro de aventuras personalizado */
+.enchiridion-stage {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.enchiridion-cover {
+  position: relative;
+  width: clamp(190px, 48vw, 285px);
+  padding: 0;
+  aspect-ratio: 310 / 412;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(5px 7px 0 #100a1d) drop-shadow(0 0 18px #e9a2c84a);
+  transition: transform .25s ease, filter .25s ease;
+}
+.enchiridion-cover:hover { transform: translateY(-5px) rotate(-1deg); }
+.enchiridion-cover > img { width: 100%; height: 100%; object-fit: contain; }
+.enchiridion-cover .cover-title,
+.enchiridion-cover .cover-subtitle {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  color: #2d1a26;
+  font-family: var(--display);
+  text-align: center;
+  text-shadow: 0 1px #e8cba7;
+}
+.enchiridion-cover .cover-title { top: 18%; font-size: clamp(17px, 4vw, 24px); line-height: 1.05; }
+.enchiridion-cover .cover-subtitle { bottom: 17%; font: 700 10px/1.2 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.book-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f2cde7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-align: center;
+}
+.book-kicker .pixel { width: 17px; }
+.enchiridion-book {
+  --paper: #f2dfbd;
+  --ink-book: #493326;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(100%, 700px);
+  min-height: 330px;
+  padding: 13px;
+  border: 5px solid #65412f;
+  border-radius: 8px 13px 13px 8px;
+  background: linear-gradient(90deg, #6c4631, #a87950 3%, #6c4631 5%, #9a704d 50%, #63412f 51%, #a77b55 53%, #69452f);
+  box-shadow: 0 7px 0 #281a22, 0 15px 25px #09061180, inset 0 0 0 2px #c49a69;
+  perspective: 1200px;
+  outline-offset: 6px;
+}
+.book-spine {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 13px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #563824, #bd9062 45%, #563824);
+  box-shadow: 0 0 8px #38251d99;
+  pointer-events: none;
+}
+.enchiridion-page {
+  position: relative;
+  min-width: 0;
+  min-height: 302px;
+  padding: clamp(13px, 3vw, 25px);
+  color: var(--ink-book);
+  background:
+    radial-gradient(ellipse at 15% 10%, #fff8df9c, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, #c59b6a55, transparent 45%),
+    repeating-linear-gradient(0deg, #8e6a4510 0 1px, transparent 1px 4px),
+    var(--paper);
+  box-shadow: inset 0 0 22px #7b513b38;
+  overflow: hidden;
+}
+.left-page { border-radius: 3px 0 0 3px; padding-right: clamp(18px, 4vw, 34px); }
+.right-page { border-radius: 0 3px 3px 0; padding-left: clamp(18px, 4vw, 34px); transform-origin: left center; }
+.right-page[data-direction="next"] { animation: enchanted-turn .5s ease-out both; }
+.right-page[data-direction="previous"] { animation: enchanted-turn-back .5s ease-out both; }
+@keyframes enchanted-turn {
+  from { transform: rotateY(-22deg); filter: brightness(.75); }
+  to { transform: rotateY(0); filter: brightness(1); }
+}
+@keyframes enchanted-turn-back {
+  from { transform: rotateY(18deg); filter: brightness(.75); }
+  to { transform: rotateY(0); filter: brightness(1); }
+}
+.page-corner { position: absolute; top: 9px; color: #98714d; font-size: 17px; }
+.left-page .page-corner { left: 10px; }
+.right-page .page-corner { right: 10px; }
+.page-eyebrow { margin: 6px 0 12px; color: #9b6d4b; font: 800 9px/1.2 "DM Sans", sans-serif; letter-spacing: .16em; text-align: center; }
+.page-emblem { display: grid; place-items: center; margin: 4px auto 10px; }
+.page-emblem .pixel { width: 37px; filter: sepia(.4); }
+.page-date { color: #98674a; font: 700 11px/1.2 "DM Sans", sans-serif; text-align: center; }
+.enchiridion-page h2 { margin: 9px 0; color: #4c3026; font: 500 clamp(19px, 3.3vw, 28px)/1.08 var(--display); text-align: center; overflow-wrap: anywhere; }
+.ornament-line { display: flex; align-items: center; gap: 8px; color: #a27651; margin: 12px 0; }
+.ornament-line::before, .ornament-line::after { content: ""; height: 1px; flex: 1; background: #b18b67; }
+.page-note { color: #624737; font: 500 clamp(12px, 1.8vw, 14px)/1.55 "DM Sans", sans-serif; text-align: center; white-space: pre-wrap; }
+.page-signature { margin-top: 18px; color: #946b50; font: italic 12px var(--display); text-align: center; }
+.page-number { position: absolute; bottom: 8px; color: #987657; font: 10px "DM Sans", sans-serif; }
+.left-page .page-number { left: 50%; }
+.right-page .page-number { right: 50%; }
+.enchiridion-photo { margin: 14px 0 8px; padding: 7px; border: 1px solid #b58d65; background: #fff1d6; box-shadow: 2px 3px 7px #63432c55; transform: rotate(1deg); }
+.enchiridion-photo > img, .enchiridion-photo .photo-placeholder { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
+.enchiridion-photo .photo-placeholder { display: grid; place-content: center; justify-items: center; gap: 7px; color: #846044; background: #e8d2ae; font: 11px "DM Sans", sans-serif; overflow-wrap: anywhere; text-align: center; }
+.enchiridion-photo .photo-placeholder .pixel { width: 30px; }
+.photo-caption { color: #77543c; font: italic 11px/1.4 "DM Sans", sans-serif; text-align: center; }
+.page-doodle { margin-top: 12px; color: #a87958; font-size: 19px; text-align: center; letter-spacing: .4em; }
+.enchiridion-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(100%, 700px); }
+.enchiridion-controls .button { min-height: 43px; padding-inline: clamp(9px, 2vw, 17px); }
+.enchiridion-controls p { color: #f4d9eb; font-size: 12px; white-space: nowrap; }
+.enchiridion-controls .button:disabled { opacity: .45; cursor: not-allowed; }
+.close-book-link { color: #d9b9d3; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .enchiridion-book { min-height: 270px; padding: 8px; border-width: 4px; }
+  .enchiridion-page { min-height: 250px; padding: 13px 10px 20px; }
+  .left-page { padding-right: 15px; }
+  .right-page { padding-left: 15px; }
+  .page-note { font-size: 11px; }
+  .page-signature { font-size: 10px; }
+  .enchiridion-photo { margin-top: 22px; padding: 4px; }
+  .enchiridion-controls .button { font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .enchiridion-book { min-height: 240px; }
+  .enchiridion-page { min-height: 222px; padding-inline: 7px; }
+  .enchiridion-page h2 { font-size: 17px; }
+  .page-note { font-size: 10px; }
+}

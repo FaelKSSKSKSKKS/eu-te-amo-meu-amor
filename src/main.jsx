@@ -347,7 +347,7 @@ function App() {
           </Scene>
         )}
         {stage === 'dates' && (
-          <Scene chapter={5} title={<>Livro de <em>fotos</em></>} className="game-scene">
+          <Scene chapter={5} title={<>O livro da nossa <em>aventura</em></>} className="game-scene">
             <DateBook onContinue={() => setStage('quiz')} />
           </Scene>
         )}
