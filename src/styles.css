@@ -1012,3 +1012,50 @@ footer .pixel { width: 13px; }
     animation: none !important;
   }
 }
+
+
+/* Comemoracao dos pares */
+
+.jake-feedback.match-celebration {
+  position: relative;
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  z-index: 5;
+  isolation: isolate;
+  animation: celebration-enter .4s ease-out both;
+}
+
+.memory-card.celebrating {
+  animation: match-pop .55s ease-in-out;
+  border-color: #ff9fd1;
+  box-shadow: 0 0 20px #ff9fd1;
+}
+
+.jake-cheering {
+  animation: jake-cheer .35s ease-in-out infinite alternate;
+}
+
+@keyframes celebration-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes match-pop {
+  50% {
+    transform: scale(1.18) rotate(5deg);
+  }
+}
+
+@keyframes jake-cheer {
+  to {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
