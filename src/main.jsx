@@ -8,19 +8,14 @@ import '@fontsource/dm-sans/700.css'
 import '@fontsource-variable/nunito'
 import { story } from './story.js'
 import { MemoryGame } from './memory.jsx'
+import { BananaGame } from './banana.jsx'
+import { CoupleQuiz, DateBook } from './keepsakes.jsx'
+import { Button, Particles, Photo, Pixel } from './ui.jsx'
 import './styles.css'
 
-const chapters = ['Estrelas', 'Desafio', 'Presente', 'Pedido', 'Resposta']
+const chapters = ['Estrelas', 'Desafio', 'Presente', 'Jake', 'Livro', 'Quiz', 'Pedido', 'Resposta']
 const starPositions = [[16, 32], [25, 68], [76, 23], [85, 63]]
 const escapePositions = [[1, 3], [2, 1], [1, 1], [2, 2]]
-
-export function Pixel({ name, className = '' }) {
-  return <img className={'pixel ' + className} src={'/pixels/' + name + '.png'} alt="" aria-hidden="true" draggable="false" />
-}
-
-function Button({ children, variant = 'primary', ...props }) {
-  return <button type="button" className={'button ' + variant} {...props}>{children}</button>
-}
 
 function Heading({ children, className = '' }) {
   const ref = useRef(null)
@@ -167,16 +162,6 @@ function Stars({ onContinue }) {
   )
 }
 
-function Particles({ hearts = false }) {
-  return <div className="particles" aria-hidden="true">
-    {Array.from({ length: 22 }, (_, index) => (
-      <span key={index} style={{ '--left': ((index * 53 + 19) % 100) + '%', '--delay': (index % 7) * .13 + 's', '--drift': ((index % 5) - 2) * 35 + 'px' }}>
-        <Pixel name={hearts && index % 2 ? 'heart' : 'star'} className={'particle particle-' + index % 3} />
-      </span>
-    ))}
-  </div>
-}
-
 function Scene({ chapter, title, children, decoration, className = '' }) {
   return <section className={'scene ' + className}>
     <p className="chapter-label"><Pixel name="spark" /> CAPÍTULO 0{chapter} <span> / </span> {chapters[chapter - 1].toUpperCase()}</p>
@@ -184,13 +169,6 @@ function Scene({ chapter, title, children, decoration, className = '' }) {
     <Heading>{title}</Heading>
     {children}
   </section>
-}
-
-function Photo({ photo }) {
-  const [failed, setFailed] = useState(false)
-  return photo.src && !failed
-    ? <img src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
-    : <div className="photo-placeholder"><Pixel name="camera" /><span>{photo.alt}</span></div>
 }
 
 function Gift({ onContinue }) {
@@ -230,7 +208,7 @@ function Gift({ onContinue }) {
         {open && <Particles hearts />}
       </div>
       {ready
-        ? <Button onClick={onContinue}>Tem mais uma coisa… <span aria-hidden="true">→</span></Button>
+        ? <Button onClick={onContinue}>Ir para a Fase 2 <span aria-hidden="true">→</span></Button>
         : <Button onClick={() => setOpen(true)} disabled={open}>{open ? 'Abrindo…' : 'Abrir presente'} <span aria-hidden="true">♡</span></Button>}
       {selected !== null && (
         <Modal title={story.photos[selected].alt} onDismiss={() => setSelected(null)} className="photo-modal">
@@ -263,7 +241,7 @@ function Proposal({ onYes, onLater }) {
         <Pixel name="heart-outline" className="proposal-heart" />
         <Heading>{story.proposal}</Heading>
       </div>
-      <img className="couple final-couple" src="/art/casal-costas.png" alt="Os dois avatares sentados juntos, olhando o céu" />
+      <img className="couple final-couple" src="/art/casal-costas-transparente.png" alt="O casal sentado olhando o céu, com Jake deitado ao lado de uma bananinha" />
       <div className="actions final-actions">
         <Button variant="final-button rose-button" onClick={onYes}>Sim! <span aria-hidden="true">♡</span></Button>
         <Button variant="final-button dusk-button" onClick={() => { setAttempt(0); setThinking(true) }}>
@@ -313,13 +291,16 @@ function Official({ onReplay }) {
         <p>{story.officialNote}</p>
       </div>
       <Pixel name="heart-outline" className="couple-heart" />
-      <img className="couple final-couple" src="/art/casal-costas.png" alt="Os dois avatares sentados juntos, olhando o céu" />
+      <img className="couple final-couple" src="/art/casal-costas-transparente.png" alt="O casal sentado olhando o céu, com Jake deitado ao lado de uma bananinha" />
       <Button variant="final-button dusk-button" onClick={onReplay}>Voltar ao céu <span aria-hidden="true">↺</span></Button>
     </section>
   )
 }
 
-const chapterByStage = { stars: 1, invite: 2, game: 2, victory: 3, gift: 3, proposal: 4, yes: 5, official: 5, later: 5 }
+const chapterByStage = {
+  stars: 1, invite: 2, game: 2, victory: 3, gift: 3,
+  banana: 4, dates: 5, quiz: 6, proposal: 7, yes: 8, official: 8, later: 8,
+}
 
 function App() {
   const [stage, setStage] = useState('cover')
@@ -359,12 +340,27 @@ function App() {
             <Button onClick={() => setStage('gift')}>Ver a surpresa <span aria-hidden="true">→</span></Button>
           </Scene>
         )}
-        {stage === 'gift' && <Gift onContinue={() => setStage('proposal')} />}
+        {stage === 'gift' && <Gift onContinue={() => setStage('banana')} />}
+        {stage === 'banana' && (
+          <Scene chapter={4} title={<>Cadê a <em>Bananinha?</em></>} className="game-scene">
+            <BananaGame onWin={() => setStage('dates')} />
+          </Scene>
+        )}
+        {stage === 'dates' && (
+          <Scene chapter={5} title={<>Livro de <em>fotos</em></>} className="game-scene">
+            <DateBook onContinue={() => setStage('quiz')} />
+          </Scene>
+        )}
+        {stage === 'quiz' && (
+          <Scene chapter={6} title={<>Quiz do <em>Casal</em></>} className="game-scene">
+            <CoupleQuiz onWin={() => setStage('proposal')} />
+          </Scene>
+        )}
         {stage === 'proposal' && <Proposal onYes={() => setStage('yes')} onLater={() => setStage('later')} />}
         {stage === 'yes' && <Celebration onContinue={() => setStage('official')} />}
         {stage === 'official' && <Official onReplay={() => setStage('stars')} />}
         {stage === 'later' && (
-          <Scene chapter={5} title={<>No seu <em>tempo.</em></>} decoration={<Pixel className="scene-icon" name="heart" />}>
+          <Scene chapter={8} title={<>No seu <em>tempo.</em></>} decoration={<Pixel className="scene-icon" name="heart" />}>
             <p className="lead">{story.later}</p>
             <Button variant="secondary" onClick={() => setStage('stars')}>Voltar ao céu <span aria-hidden="true">↺</span></Button>
           </Scene>

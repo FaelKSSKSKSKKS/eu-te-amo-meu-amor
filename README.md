@@ -30,6 +30,12 @@ npm run preview
 
 Com `src: ''`, o álbum mostra uma ilustração de câmera com a descrição. Você pode adicionar ou remover entradas do álbum. Os avatares ficam em `public/art/casal.png` e `public/art/abraco.png`.
 
+## Personalizar as fases 2 e 3
+
+- Em `story.dateBook`, no arquivo `src/story.js`, substitua as datas, os títulos e as legendas de exemplo. Coloque as fotos em `public/fotos/` e preencha `src` com um caminho como `'/fotos/foto1.jpg'`. Use `alt` para descrever a foto.
+- Em `story.quiz`, substitua as perguntas e as opções de exemplo. O campo `correct` é o índice da resposta certa, começando em zero. Use `0` para a primeira opção, `1` para a segunda, e assim por diante.
+- Jake, os vasos e a banana usam os sprites `jake-*.png`, `vasinho.png` e `banana.png` em `public/pixels/`.
+
 ## Publicar na Vercel
 
 Use seu **escopo pessoal** e crie um **projeto novo** para a surpresa. Confira no painel que o escopo selecionado é o seu, antes de iniciar o deploy.
