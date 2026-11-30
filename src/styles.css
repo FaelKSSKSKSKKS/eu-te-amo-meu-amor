@@ -16,8 +16,9 @@
   --pink: #ff9fd1;
   --deep: #201128;
   --line: #665073;
-  --interstellar-sky: url("/art/interstellar.png");
-  --interstellar-cover: url("/art/abertura-interstellar.png");
+  --interstellar-sky: url("/art/noite.png");
+  --interstellar-cover: url("/art/abertura-wide.png");
+  --interstellar-final: url("/art/abertura-interstellar.png");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -106,7 +107,7 @@ img { display: block; max-width: 100%; }
   --final-ground-rise: clamp(26px, 4.6svh, 46px);
   background:
     linear-gradient(180deg, #0d09284d, #0d092800 58%, #0f092640 89%, #100d23 98%),
-    var(--interstellar-sky) center bottom var(--final-ground-rise) / cover no-repeat,
+    var(--interstellar-final) center bottom var(--final-ground-rise) / cover no-repeat,
     #100d23;
 }
 .final-act .main { align-items: end; }
