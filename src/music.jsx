@@ -29,6 +29,12 @@ function trackInfo(track, metadata) {
   }
 }
 
+function TrackCover({ src, className, alt = '' }) {
+  const [unavailable, setUnavailable] = useState(false)
+  return <img className={className} src={unavailable ? fallbackCover : src} alt={alt}
+    onError={() => setUnavailable(true)} />
+}
+
 export function MusicPlayer() {
   const audio = useRef(null)
   const dialog = useRef(null)
@@ -40,6 +46,7 @@ export function MusicPlayer() {
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(100)
   const [error, setError] = useState('')
   const [metadata, setMetadata] = useState({})
   const [artwork, setArtwork] = useState(null)
@@ -47,6 +54,9 @@ export function MusicPlayer() {
   const source = track?.src
   const info = track && trackInfo(track, metadata[source])
   const cover = artwork && artwork.source === source ? artwork.url : fallbackCover
+  const elapsed = timeLabel(currentTime)
+  const total = timeLabel(duration)
+  const progress = duration ? Math.min(100, Math.max(0, currentTime / duration * 100)) : 0
 
   useEffect(() => {
     if (playlist[0]) audio.current.src = playlist[0].src
@@ -127,6 +137,15 @@ export function MusicPlayer() {
     setCurrentTime(seconds)
   }
 
+  function syncVolume() {
+    setVolume(Math.round(audio.current.volume * 100))
+  }
+
+  function changeVolume(event) {
+    audio.current.volume = Number(event.currentTarget.value) / 100
+    syncVolume()
+  }
+
   function openPlayer() {
     dialog.current.showModal()
     setExpanded(true)
@@ -143,15 +162,28 @@ export function MusicPlayer() {
       <audio ref={audio} preload="metadata"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEmptied={() => setPlaying(false)}
         onLoadedMetadata={syncDuration} onDurationChange={syncDuration} onTimeUpdate={syncTime}
+        onVolumeChange={syncVolume}
         onEnded={() => stepTrack(1)}
         onError={() => {
           setPlaying(false)
           setError('Esta faixa não carregou. Você pode escolher outra na playlist.')
         }} />
-      <button ref={launcher} type="button" className="music-launcher" aria-label="Abrir player de música"
-        title="Abrir player de música" aria-haspopup="dialog" aria-expanded={expanded}
+      <button ref={launcher} type="button" className={started && track ? 'music-launcher music-mini' : 'music-launcher'}
+        aria-label="Abrir player de música" aria-describedby={started && track ? 'music-mini-summary' : undefined}
+        title={started && info ? info.title : 'Abrir player de música'} aria-haspopup="dialog" aria-expanded={expanded}
         aria-controls="music-player" onClick={openPlayer}>
-        <span className="music-note" aria-hidden="true">♫</span>
+        {started && track ? (
+          <>
+            <TrackCover key={cover} className="music-mini-cover" src={cover} />
+            <span className="music-mini-copy" id="music-mini-summary">
+              <strong>{info.title}</strong>
+              <span className="music-mini-time">{elapsed} / {total}</span>
+              <span className="music-mini-progress" aria-hidden="true">
+                <span style={{ width: progress + '%' }} />
+              </span>
+            </span>
+          </>
+        ) : <span className="music-note" aria-hidden="true">♫</span>}
         {playing && <span className="music-playing-dot" aria-hidden="true" />}
       </button>
       <dialog ref={dialog} id="music-player" className="music-dialog" aria-labelledby="music-title" onClose={closePlayer}>
@@ -164,10 +196,7 @@ export function MusicPlayer() {
           </header>
           <section className="music-main" aria-label="Faixa atual">
             <div className="music-now">
-              <img key={cover} className="music-cover" src={cover} alt="Capa da faixa"
-                onError={(event) => {
-                  if (cover !== fallbackCover) event.currentTarget.src = fallbackCover
-                }} />
+              <TrackCover key={cover} className="music-cover" src={cover} alt="Capa da faixa" />
               <div className="music-track-details" aria-live="polite">
                 <h3>{info?.title ?? 'Nenhuma faixa selecionada'}</h3>
                 {info && <p>{info.artist}</p>}
@@ -183,12 +212,18 @@ export function MusicPlayer() {
                 onClick={() => stepTrack(1)} disabled={!track}><span aria-hidden="true">▶|</span></Button>
             </div>
             <div className="music-timeline">
-              <span>{timeLabel(currentTime)}</span>
+              <span>{elapsed}</span>
               <input type="range" min="0" max={duration || 1} step="1"
                 value={Math.min(Math.floor(currentTime), duration)}
-                aria-label="Posição da música" aria-valuetext={timeLabel(currentTime) + ' de ' + timeLabel(duration)}
+                aria-label="Posição da música" aria-valuetext={elapsed + ' de ' + total}
                 disabled={!duration} onChange={seek} />
-              <span>{timeLabel(duration)}</span>
+              <span>{total}</span>
+            </div>
+            <div className="music-volume">
+              <label htmlFor="music-volume">Volume</label>
+              <input id="music-volume" type="range" min="0" max="100" step="1" value={volume}
+                aria-valuetext={volume + '%'} disabled={!track} onChange={changeVolume} />
+              <span aria-hidden="true">{volume}%</span>
             </div>
             {error && <p className="music-status" role="status">{error}</p>}
           </section>
