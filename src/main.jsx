@@ -239,6 +239,33 @@ function Proposal({ onYes, onLater }) {
   )
 }
 
+function DrawingPolaroid({ className = '' }) {
+  const [selected, setSelected] = useState(false)
+
+  return (
+    <>
+      <div className={className}>
+        <button
+          type="button"
+          className="polaroid drawing-polaroid"
+          style={{ '--photo-delay': '0ms' }}
+          onClick={() => setSelected(true)}
+          aria-label="Ampliar nosso desenho especial"
+        >
+          <img src="/art/desenho-namoro.png" alt="Nosso desenho especial" />
+          <span className="caption">ti voglio bene pupa!</span>
+        </button>
+      </div>
+      {selected && (
+        <Modal title="Nosso desenho especial" onDismiss={() => setSelected(false)} className="photo-modal">
+          <img src="/art/desenho-namoro.png" alt="Nosso desenho especial" />
+          <p>ti voglio bene pupa!</p>
+        </Modal>
+      )}
+    </>
+  )
+}
+
 function Celebration({ onContinue }) {
   return (
     <section className="final-scene celebration-scene">
@@ -254,17 +281,7 @@ function Celebration({ onContinue }) {
         />
       </div>
 
-      <div className="love-photo-position">
-        <div className="polaroid" style={{ '--photo-delay': '0ms' }}>
-          <img
-            src="/art/desenho-namoro.png"
-            alt="Nosso desenho especial"
-          />
-          <span className="caption">
-            ti voglio bene pupa!
-          </span>
-        </div>
-      </div>
+      <DrawingPolaroid className="love-photo-position" />
 
       <Button variant="final-button rose-button" onClick={onContinue}>
         Continuar <span aria-hidden="true">♡</span>
@@ -281,6 +298,7 @@ function Official({ onReplay }) {
         <Heading>{story.officialTitle} <span aria-hidden="true">♡</span></Heading>
         <p>{story.officialNote}</p>
       </div>
+      <DrawingPolaroid className="official-drawing-position" />
       <Pixel name="heart-outline" className="couple-heart" />
       <img className="couple final-couple" src="/art/casal-costas-transparente.png" alt="O casal sentado olhando o céu, com Jake deitado ao lado de uma bananinha" />
       <Button variant="final-button dusk-button" onClick={onReplay}>Voltar ao céu <span aria-hidden="true">↺</span></Button>

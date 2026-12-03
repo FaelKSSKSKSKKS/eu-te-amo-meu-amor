@@ -1270,7 +1270,23 @@ footer .pixel { width: 13px; }
 
 .love-photo-position .polaroid {
   width: 180px;
-  cursor: default;
+  cursor: pointer;
+}
+
+.drawing-polaroid {
+  appearance: none;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.official-drawing-position {
+  width: 145px;
+  margin: 0 auto;
+}
+
+.official-drawing-position .polaroid {
+  width: 145px;
 }
 
 @media (max-width: 600px) {
@@ -1285,6 +1301,11 @@ footer .pixel { width: 13px; }
 
   .love-photo-position .polaroid {
     width: 150px;
+  }
+
+  .official-drawing-position,
+  .official-drawing-position .polaroid {
+    width: 125px;
   }
 }
 
