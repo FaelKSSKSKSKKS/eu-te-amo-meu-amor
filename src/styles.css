@@ -1249,22 +1249,41 @@ footer .pixel { width: 13px; }
 .photo-caption { padding-inline: 8px; color: #80644b; }
 @media (max-width: 600px) { .enchiridion-page::after { inset: 7px; } .page-emblem::after { margin-left: 72px; } }
 
+.celebration-scene {
+  position: relative;
+}
+
 .love-photo-position {
-  width: min(750px, calc(100% - 32px));
-  margin: 28px auto;
-  padding-right: 40px;
-  box-sizing: border-box;
+  position: absolute;
+  right: 4%;
+  top: 68%;
+  transform: translateY(-50%);
+
+  width: 180px;
+  margin: 0;
+  padding: 0;
+
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  z-index: 5;
 }
 
 .love-photo-position .polaroid {
-  width: min(220px, 100%);
-  --photo-delay: 0s;
+  width: 180px;
+  cursor: default;
 }
 
 @media (max-width: 600px) {
   .love-photo-position {
-    padding-right: 12px;
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 150px;
+    margin: 20px 12px 20px auto;
+  }
+
+  .love-photo-position .polaroid {
+    width: 150px;
   }
 }
