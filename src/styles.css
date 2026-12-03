@@ -1248,3 +1248,23 @@ footer .pixel { width: 13px; }
 .page-doodle .doodle-paw { font-size: 13px; opacity: .75; }
 .photo-caption { padding-inline: 8px; color: #80644b; }
 @media (max-width: 600px) { .enchiridion-page::after { inset: 7px; } .page-emblem::after { margin-left: 72px; } }
+
+.love-photo-position {
+  width: min(750px, calc(100% - 32px));
+  margin: 28px auto;
+  padding-right: 40px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.love-photo-position .polaroid {
+  width: min(220px, 100%);
+  --photo-delay: 0s;
+}
+
+@media (max-width: 600px) {
+  .love-photo-position {
+    padding-right: 12px;
+  }
+}
