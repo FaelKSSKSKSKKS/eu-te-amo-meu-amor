@@ -244,11 +244,31 @@ function Celebration({ onContinue }) {
     <section className="final-scene celebration-scene">
       <Heading>{story.acceptedTitle} <span aria-hidden="true">♡</span></Heading>
       <p>{story.acceptedNote}</p>
+
       <div className="hug-stage">
         <Particles hearts />
-        <img className="couple final-couple hug" src="/art/abraco.png" alt="Os dois avatares se abraçam" />
+        <img
+          className="couple final-couple hug"
+          src="/art/abraco.png"
+          alt="Os dois avatares se abraçam"
+        />
       </div>
-      <Button variant="final-button rose-button" onClick={onContinue}>Continuar <span aria-hidden="true">♡</span></Button>
+
+      <div className="love-photo-position">
+        <div className="polaroid" style={{ '--photo-delay': '0ms' }}>
+          <img
+            src="/art/desenho-namoro.png"
+            alt="Nosso desenho especial"
+          />
+          <span className="caption">
+            ti voglio bene pupa!
+          </span>
+        </div>
+      </div>
+
+      <Button variant="final-button rose-button" onClick={onContinue}>
+        Continuar <span aria-hidden="true">♡</span>
+      </Button>
     </section>
   )
 }
