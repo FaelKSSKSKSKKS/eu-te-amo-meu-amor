@@ -6,7 +6,7 @@ const levels = [
   { name: 'Médio', cups: 6, speed: 2, swaps: 7 },
   { name: 'Difícil', cups: 9, speed: 3, swaps: 9 },
 ]
-const introduction = 'O cachorro Jake escondeu a bananinha em um dos vasinhos. A cada erro ele dá uma pista com um latido ou uma carinha; quando você acerta, ele comemora!'
+const introduction = 'O cachorro Jake escondeu a bananinha em um dos vasinhos. A cada erro ele dá uma pista com um latido ou uma carinha quando você acerta, ele comemora!'
 const initialMessage = 'Au! Pronta para procurar a bananinha?'
 const columns = 3
 
