@@ -91,7 +91,7 @@ export const story = {
   src: '/fotos/decima sexta.jpeg', alt: "Jake, a bolinha de pelo mais querida do nosso álbum", date: '10/10/2026', title: "Jake, nosso pacotinho de amor", caption: "Olha ele de novo amor, o Jake nossa eterna bolinha de pelo prova que fofura também merece página de destaque e moldura caprichada (Eu sou completamente apaixonado por essa foto)."
 },
 {
-  src: '/fotos/decima setima.gif', alt: "Um último registro desta sequência e o começo de muitas outras memórias", date: '30/11/2026', title: "E a nossa história continua…", caption: "Chegamos à décima sétima lembrança, mas não ao fim. Ainda temos tantos dias para viver, fotos para tirar e capítulos para escrever juntinhos. (você estava maravilhosa nesse vídeo, assim como em todo os outros EU TE AMO MEU AMOR!!!)"
+  src: '/fotos/decima setima.gif', alt: "Um último registro desta sequência e o começo de muitas outras memórias", date: '30/11/2026', title: "E a nossa história continua…", caption: "Chegamos à décima sétima lembrança, mas não ao fim. Ainda temos tantos dias para viver, fotos para tirar e capítulos para escrever juntinhos. (você estava maravilhosa nesse vídeo, assim como em todo os outros EU TE AMO MEU AMOR!!!)", decorations: ['sanrio', 'dogs']
 }
   ],
   // Quiz da Fase 3. A resposta correta é identificada pelo texto, não pela posição.

@@ -67,6 +67,6 @@ export function Photo({ photo }) {
   return photo.src && !failed
     ? isVideo
       ? <video src={photo.src} aria-label={photo.alt} autoPlay loop muted playsInline preload="auto" onError={() => setFailed(true)} />
-      : <img src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
+      : <img className={/\.gif(?:$|\?)/i.test(photo.src || '') ? 'animated-photo' : undefined} src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
     : <div className="photo-placeholder"><Pixel name="camera" /><span>{photo.alt}</span></div>
 }

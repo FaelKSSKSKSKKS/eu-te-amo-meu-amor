@@ -1287,3 +1287,16 @@ footer .pixel { width: 13px; }
     width: 150px;
   }
 }
+
+/* GIF do livro: mantém a renderização suave e evita o corte da animação. */
+.enchiridion-photo > img.animated-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.4;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
