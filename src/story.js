@@ -172,7 +172,7 @@ dateBook: [
     date: '30/11/2026',
     title: "E a nossa história continua…",
     caption: "Chegamos à décima sétima lembrança, mas não ao fim. Ainda temos tantos dias para viver, fotos para tirar e capítulos para escrever juntinhos. (você estava maravilhosa nesse vídeo, assim como em todo os outros EU TE AMO MEU AMOR!!!)",
-    decorations: ['sanrio']
+    decorations: ['sanrio', 'dogs']
   }
   ],
   // Quiz da Fase 3. A resposta correta é identificada pelo texto, não pela posição.
