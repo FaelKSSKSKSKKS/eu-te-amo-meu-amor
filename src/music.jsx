@@ -189,7 +189,7 @@ export function MusicPlayer() {
       <dialog ref={dialog} id="music-player" className="music-dialog" aria-labelledby="music-title" onClose={closePlayer}>
         <div className="music-layout">
           <header className="music-header">
-            <h2 id="music-title">Nossa trilha sonora</h2>
+            <h2 id="music-title">KANITIFY</h2>
             <Button className="button secondary music-close" onClick={() => dialog.current.close()} autoFocus>
               <span aria-hidden="true">↘</span> Minimizar
             </Button>
