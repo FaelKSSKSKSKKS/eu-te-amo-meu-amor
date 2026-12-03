@@ -252,14 +252,14 @@ function DrawingPolaroid({ className = '' }) {
           onClick={() => setSelected(true)}
           aria-label="Ampliar nosso desenho especial"
         >
-          <img src="/art/desenho-namoro.png" alt="Nosso desenho especial" />
-          <span className="caption">ti voglio bene pupa!</span>
+          <img src="/art/desenho-namoro.png" alt="Feito com todo meu amor, para vc ♡" />
+          <span className="caption">Ti voglio bene pupa!</span>
         </button>
       </div>
       {selected && (
-        <Modal title="Nosso desenho especial" onDismiss={() => setSelected(false)} className="photo-modal">
-          <img src="/art/desenho-namoro.png" alt="Nosso desenho especial" />
-          <p>ti voglio bene pupa!</p>
+        <Modal title="Desenho da nossa familia" onDismiss={() => setSelected(false)} className="photo-modal">
+          <img src="/art/desenho-namoro.png" alt="Feito com todo meu amor, para vc ♡" />
+          <p>Ti voglio bene pupa!</p>
         </Modal>
       )}
     </>
