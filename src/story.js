@@ -92,7 +92,7 @@ export const story = {
   },
   {
     src: '/fotos/setima.jpg',
-    alt: "Um instante pesadelo no nosso álbum",
+    alt: "Um pesadelo no nosso álbum",
     date: '11/02/2026',
     title: "Um instante de caos",
     caption: "Nem toda lembrança precisa de grandes acontecimentos. Mas um dia em que você se machucou e tudo que você pediu foi por mim ao teu lado.",
