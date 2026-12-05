@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react'
 import { story } from './story.js'
 import { Button, DecisionModal, Photo, Pixel } from './ui.jsx'
@@ -90,49 +91,96 @@ function QuizQuestion({ entry, index, total, onContinue }) {
   const lastQuestion = index === total - 1
 
   function answer(option) {
-    if (correct) return
+    // Impede selecionar novamente uma alternativa errada ou responder após acertar.
+    if (correct || misses.includes(option)) return
+
     if (option === entry.correctAnswer) {
       setCorrect(true)
       return
     }
-    setMisses((previous) => previous.includes(option) ? previous : [...previous, option])
+
+    setMisses((previous) =>
+      previous.includes(option) ? previous : [...previous, option]
+    )
+
     setFeedback({
-      message: entry.wrongFeedbackByOption?.[option] ?? entry.wrongFeedback ?? 'Eita, amor. Essa resposta se perdeu no multiverso! ♡',
-      reaction: entry.reactionsByOption?.[option] ?? entry.reaction ?? 'peek',
+      message:
+        entry.wrongFeedbackByOption?.[option] ??
+        entry.wrongFeedback ??
+        'Eita, amor. Essa resposta se perdeu no multiverso! ♡',
+      reaction:
+        entry.reactionsByOption?.[option] ??
+        entry.reaction ??
+        'peek',
     })
   }
 
   useEffect(() => {
-    if (index > 0) heading.current.focus({ preventScroll: true })
+    if (index > 0) heading.current?.focus({ preventScroll: true })
   }, [index])
 
   useEffect(() => {
-    if (correct) next.current.focus({ preventScroll: true })
+    if (correct) next.current?.focus({ preventScroll: true })
   }, [correct])
 
   return (
     <div className="couple-quiz">
       <p className="game-level">Pergunta {index + 1} de {total}</p>
-      <h2 ref={heading} tabIndex={-1} id="quiz-question">{entry.question}</h2>
+
+      <h2 ref={heading} tabIndex={-1} id="quiz-question">
+        {entry.question}
+      </h2>
+
       <div className="quiz-options" role="group" aria-labelledby="quiz-question">
-        {entry.options.map((option) => (
-          <Button key={option} variant="secondary quiz-option"
-            data-result={correct && option === entry.correctAnswer ? 'correct' : misses.includes(option) ? 'miss' : undefined}
-            aria-disabled={correct} onClick={() => answer(option)}>
-            {option}
-            {misses.includes(option) && <span className="sr-only">, resposta incorreta</span>}
-          </Button>
-        ))}
+        {entry.options.map((option) => {
+          const isMiss = misses.includes(option)
+          const isCorrect = correct && option === entry.correctAnswer
+
+          return (
+            <Button
+              key={option}
+              variant="secondary quiz-option"
+              data-result={isCorrect ? 'correct' : isMiss ? 'miss' : undefined}
+              disabled={correct || isMiss}
+              onClick={() => answer(option)}
+            >
+              {option}
+              {isMiss && (
+                <span className="sr-only">, resposta incorreta</span>
+              )}
+            </Button>
+          )
+        })}
       </div>
+
       <p className="game-status" role="status">
-        {correct && (lastQuestion ? 'Acertou as dez! Guardei uma última surpresa pra você. ♡' : 'Acertou! ♡')}
+        {correct &&
+          (lastQuestion
+            ? 'Acertou as dez! Guardei uma última surpresa pra você. ♡'
+            : 'Acertou! ♡')}
       </p>
-      {correct && <Button ref={next} onClick={onContinue}>
-        {lastQuestion ? 'Ver a última surpresa' : 'Próxima pergunta'} <span aria-hidden="true">→</span>
-      </Button>}
+
+      {correct && (
+        <Button ref={next} onClick={onContinue}>
+          {lastQuestion ? 'Ver a última surpresa' : 'Próxima pergunta'}
+          <span aria-hidden="true">→</span>
+        </Button>
+      )}
+
       {feedback && (
-        <DecisionModal title={feedback.message} avatarSrc={`/art/quiz-avatar-${feedback.reaction}.png`} onDismiss={() => setFeedback(null)}>
-          {(dismiss) => <Button variant="final-button cream-button retry-answer" onClick={dismiss}>Tentar Novamente</Button>}
+        <DecisionModal
+          title={feedback.message}
+          avatarSrc={`/art/quiz-avatar-${feedback.reaction}.png`}
+          onDismiss={() => setFeedback(null)}
+        >
+          {(dismiss) => (
+            <Button
+              variant="final-button cream-button retry-answer"
+              onClick={dismiss}
+            >
+              Tentar Novamente
+            </Button>
+          )}
         </DecisionModal>
       )}
     </div>
@@ -141,24 +189,42 @@ function QuizQuestion({ entry, index, total, onContinue }) {
 
 function shuffle(items) {
   const shuffled = [...items]
+
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
+
   return shuffled
 }
 
 export function CoupleQuiz({ onWin }) {
   const [index, setIndex] = useState(0)
-  const [questions] = useState(() => shuffle(story.quiz).map((entry) => ({
-    ...entry,
-    options: shuffle(entry.options),
-  })))
+
+  const [questions] = useState(() =>
+    shuffle(story.quiz).map((entry) => ({
+      ...entry,
+      options: shuffle(entry.options),
+    }))
+  )
+
   return (
     <>
-      <p className="lead">Será que você lembra desses detalhes da nossa história?</p>
-      <QuizQuestion key={questions[index].question} entry={questions[index]} index={index} total={questions.length}
-        onContinue={index === questions.length - 1 ? onWin : () => setIndex(index + 1)} />
+      <p className="lead">
+        Será que você lembra desses detalhes da nossa história?
+      </p>
+
+      <QuizQuestion
+        key={questions[index].question}
+        entry={questions[index]}
+        index={index}
+        total={questions.length}
+        onContinue={
+          index === questions.length - 1
+            ? onWin
+            : () => setIndex(index + 1)
+        }
+      />
     </>
   )
 }
