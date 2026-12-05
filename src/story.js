@@ -177,65 +177,167 @@ export const story = {
   }
   ],
   // Quiz da Fase 3. A resposta correta é identificada pelo texto, não pela posição.
+
 quiz: [
   {
     question: 'Qual é o meu anime favorito?',
     options: ['Dragon Ball', 'Naruto', 'Tokyo Ghoul', 'Chainsaw Man'],
-    correctAnswer: 'Tokyo Ghoul'
+    correctAnswer: 'Tokyo Ghoul',
+    wrongFeedbackByOption: {
+      'Dragon Ball': 'Goku pode até salvar o universo, mas não salva você dessa resposta errada KKKKK ',
+      'Naruto': 'Nao, errou amor! Você precisa estudar mais sobre seu namorado!',
+      'Chainsaw Man': 'Nem o Denji faria uma escolha tão errada assim KKKKK '
+    },
+    reactionsByOption: {
+      'Dragon Ball': 'angry',
+      'Naruto': 'laugh',
+      'Chainsaw Man': 'shy'
+    }
   },
   {
     question: 'Qual é a minha comida favorita?',
     options: ['Strogonoff', 'Purê de batata', 'Sua buceta', 'KFC'],
-    correctAnswer: 'Strogonoff'
+    correctAnswer: 'Strogonoff',
+    wrongFeedbackByOption: {
+      'Purê de batata': 'Amor, purê é bom, mas você realmente acha que supera um strogonoff? ',
+      'Sua buceta': 'RESPOSTA CERTA MAS NAO AQUI ♡',
+      'KFC': 'Me oferece kool aid e uma melancia logo, ta achando que sou pretinho? '
+    },
+    reactionsByOption: {
+      'Purê de batata': 'peek',
+      'Sua buceta': 'shy',
+      'KFC': 'angry'
+    }
   },
   {
     question: 'Qual foi a música que marcou nossa história?',
     options: ['Poison', 'On Fye', '4u', 'I Just Wanted to Be Yours'],
-    correctAnswer: 'Poison'
+    correctAnswer: 'Poison',
+    wrongFeedbackByOption: {
+      'On Fye': 'Essa música é boa, mas não é a que marcou nossa história, meu amor',
+      '4u': 'Você esqueceu nossa trilha sonora? Vou ficar tristinho agora',
+      'I Just Wanted to Be Yours': 'Essa declaração é linda, mas não foi essa que marcou a gente ♡'
+    },
+    reactionsByOption: {
+      'On Fye': 'peek',
+      '4u': 'peek',
+      'I Just Wanted to Be Yours': 'peek'
+    }
   },
   {
     question: 'Qual jogo marcou a nossa história?',
     options: ['Steal a Brainrot', 'Valorant', 'Heartopia', 'It Takes Two'],
-    correctAnswer: 'Steal a Brainrot'
+    correctAnswer: 'Steal a Brainrot',
+    wrongFeedbackByOption: {
+      'Valorant': 'Nem acertando um hs você acertaria essa pergunta, amor KKKKK ',
+      'Heartopia': 'Que fofinho, mas não foi esse que marcou nossa história',
+      'It Takes Two': 'Realmente vamos precisar de 2 eu pra fazer a pergunta e voce pra tentar de novo'
+    },
+    reactionsByOption: {
+      'Valorant': 'angry',
+      'Heartopia': 'shy',
+      'It Takes Two': 'laugh'
+    }
   },
   {
     question: 'Qual foi o primeiro presente que te dei?',
     options: ['Skin da Miku', 'Vibrador', 'Skin no Valorant', 'Notebook'],
-    correctAnswer: 'Skin da Miku'
+    correctAnswer: 'Skin da Miku',
+    wrongFeedbackByOption: {
+      'Vibrador': 'KKKKKKKK AMOR, QUE SAFADEZA E ESSA',
+      'Skin no Valorant': 'Não foi essa, meu bem! Lembra do nosso primeiro presentinho? ♡',
+      'Notebook': 'SE LEMBRA AMOR, SE LEMBRAAAAA'
+    },
+    reactionsByOption: {
+      'Vibrador': 'shy',
+      'Skin no Valorant': 'angry',
+      'Notebook': 'peek'
+    }
   },
   {
     question: 'Qual foi o nosso melhor GF?',
     options: ['Todos', 'O primeiro', 'Com sua mãe em casa', 'No chuveiro com vibrador'],
-    correctAnswer: 'O primeiro'
+    correctAnswer: 'O primeiro',
+    wrongFeedbackByOption: {
+      'Todos': 'nao vale mentir',
+      'Com sua mãe em casa': 'COMO ASSIM NAO FOI TODOS??',
+      'No chuveiro com vibrador': 'COMO ASSIM NAO FOI TODOS??'
+    },
+    reactionsByOption: {
+      'Todos': 'angry',
+      'Com sua mãe em casa': 'angry',
+      'No chuveiro com vibrador': 'angry'
+    }
   },
   {
     question: 'Qual foi o primeiro filme que a gente assistiu?',
     options: ['Saw X', 'Sonic', 'Chainsaw Man', 'How to Train Your Dragon'],
-    correctAnswer: 'Saw X'
+    correctAnswer: 'Saw X',
+    wrongFeedbackByOption: {
+      'Sonic': 'O Sonic corre rápido, mas você correu para a resposta errada! ',
+      'Chainsaw Man': 'Isso nem é filme da nossa primeira sessão, amor KKKKK',
+      'How to Train Your Dragon': 'A gente assistiu esse também, mas não foi o primeiro'
+    },
+    reactionsByOption: {
+      'Sonic': 'laugh',
+      'Chainsaw Man': 'peek',
+      'How to Train Your Dragon': 'peek'
+    }
   },
   {
     question: 'O que eu tenho fobia?',
     options: ['Gordo', 'Aranha', 'Viado', 'TODOS'],
-    correctAnswer: 'TODOS'
+    correctAnswer: 'TODOS',
+    wrongFeedbackByOption: {
+      'Gordo': 'Você só lembrou de uma parte, amor! Tem mais coisa nessa lista KKKKK',
+      'Aranha': 'As aranhas são só uma parte do problema, meu bem!',
+      'Viado': 'KKKKKK você esqueceu que a resposta é muito mais abrangente!'
+    },
+    reactionsByOption: {
+      'Gordo': 'angry',
+      'Aranha': 'angry',
+      'Viado': 'angry'
+    }
   },
   {
     question: 'Qual é o meu maior sonho?',
     options: ['Viajar o mundo', 'Ganhar dinheiro', 'Ter filhos', 'Perder a fobia social'],
-    correctAnswer: 'Ter filhos'
+    correctAnswer: 'Ter filhos',
+    wrongFeedbackByOption: {
+      'Viajar o mundo': 'Seria incrível viajar com você, mas meu maior sonho é outro! ♡',
+      'Ganhar dinheiro': 'Dinheiro é bom, mas não é o que eu mais desejo na vida, amor.',
+      'Perder a fobia social': 'KKKKKK essa seria uma conquista e tanto, mas não é a resposta!'
+    },
+    reactionsByOption: {
+      'Viajar o mundo': 'peek',
+      'Ganhar dinheiro': 'peek',
+      'Perder a fobia social': 'peek'
+    }
   },
   {
     question: 'Quem sempre quer participar dos nossos momentos?',
     options: ['O Jake', 'A Dani', 'O Gatinho da varanda', 'O Seu sono'],
-    correctAnswer: 'O Jake'
+    correctAnswer: 'O Jake',
+    wrongFeedbackByOption: {
+      'A Dani': 'A Dani até pode aparecer, mas você sabe quem é o verdadeiro intruso KKKKK',
+      'O Gatinho da varanda': 'O gatinho é inocente nessa história, amor ele fica na varanda.',
+      'O Seu sono': 'O sono até atrapalha, mas não é ele que sempre quer participar'
+    },
+    reactionsByOption: {
+      'A Dani': 'laugh',
+      'O Gatinho da varanda': 'laugh',
+      'O Seu sono': 'angry'
+    }
   }
 ],
+
   proposal: 'Quer namorar comigo?',
   proposalNote: 'Depois de tudo isso…',
   hesitation: [
     ['Você tem certeza?', 'Última chance… ♡'],
-    ['Ei! Não é tão fácil assim! 😣'],
-    ['Tá fugindo de mim? 🥺'],
-    ['Você realmente quer me deixar triste? 💔'],
+    ['Ei! Não é tão fácil assim!'],
+    ['Tá fugindo de mim? '],
+    ['Você realmente quer me deixar triste? '],
   ],
   acceptedTitle: 'Aaaah!',
   acceptedNote: 'Você aceitou! ♡',
